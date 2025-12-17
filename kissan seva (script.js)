@@ -1,0 +1,103 @@
+let videoStream = null;
+
+// Navigation Functions
+function showHome() {
+    document.getElementById('homePage').style.display = 'block';
+    document.getElementById('cameraPage').style.display = 'none';
+    document.getElementById('resultsPage').style.display = 'none';
+    stopCamera();
+}
+
+function showCamera() {
+    document.getElementById('homePage').style.display = 'none';
+    document.getElementById('cameraPage').style.display = 'block';
+    document.getElementById('resultsPage').style.display = 'none';
+}
+
+function showResults() {
+    document.getElementById('homePage').style.display = 'none';
+    document.getElementById('cameraPage').style.display = 'none';
+    document.getElementById('resultsPage').style.display = 'block';
+}
+
+// Camera Functions
+async function startCamera() {
+    try {
+        const video = document.getElementById('video');
+        const placeholder = document.getElementById('placeholder');
+        
+        videoStream = await navigator.mediaDevices.getUserMedia({ 
+            video: { facingMode: 'environment' } 
+        });
+        
+        video.srcObject = videoStream;
+        video.style.display = 'block';
+        placeholder.style.display = 'none';
+        document.getElementById('captureBtn').style.display = 'inline-block';
+    } catch (error) {
+        alert('Camera access denied or not available. Please use upload option.');
+        console.error('Camera error:', error);
+    }
+}
+
+function stopCamera() {
+    if (videoStream) {
+        videoStream.getTracks().forEach(track => track.stop());
+        videoStream = null;
+    }
+}
+
+function captureImage() {
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const context = canvas.getContext('2d');
+    
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    context.drawImage(video, 0, 0);
+    
+    const imageData = canvas.toDataURL('image/jpeg');
+    analyzeImage(imageData);
+}
+
+function uploadImage(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            analyzeImage(e.target.result);
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+function analyzeImage(imageData) {
+    // Show loading
+    document.getElementById('loading').classList.add('active');
+    
+    // Simulate AI analysis (in real app, this would call Gemini API)
+    setTimeout(() => {
+        document.getElementById('loading').classList.remove('active');
+        document.getElementById('resultImage').src = imageData;
+        showResults();
+    }, 2000);
+}
+
+// Tab Functions
+function showTab(tabName) {
+    // Hide all tabs
+    const tabs = document.querySelectorAll('.tab');
+    const contents = document.querySelectorAll('.tab-content');
+    
+    tabs.forEach(tab => tab.classList.remove('active'));
+    contents.forEach(content => content.classList.remove('active'));
+    
+    // Show selected tab
+    event.target.classList.add('active');
+    document.getElementById(tabName + '-tab').classList.add('active');
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    console.log('Kissan Seva initialized!');
+});
