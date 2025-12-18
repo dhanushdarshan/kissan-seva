@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kissan Seva - Smart Farming Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- HOME PAGE -->
+        <div class="home-page" id="homePage">
+            <div class="logo">🌾</div>
+            <h1>Kissan Seva</h1>
+            <p class="tagline">Your Smart Farming Assistant - One Scan, Complete Knowledge</p>
+            
+            <button class="scan-btn" onclick="showCamera()">
+                📸 Scan Plant Now
+            </button>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <div class="feature-title">Plant Identification</div>
+                    <p>Instantly identify any plant with AI</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🦠</div>
+                    <div class="feature-title">Disease Detection</div>
+                    <p>Detect diseases and get treatment solutions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌱</div>
+                    <div class="feature-title">Growth Prediction</div>
+                    <p>See AI-generated growth timeline</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-title">Market Prices</div>
+                    <p>Live crop prices and trends</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌤️</div>
+                    <div class="feature-title">Weather Alerts</div>
+                    <p>Real-time weather and forecasts</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🐛</div>
+                    <div class="feature-title">Pest Management</div>
+                    <p>Natural and chemical solutions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CAMERA PAGE -->
+        <div class="camera-page" id="cameraPage">
+            <div class="camera-container">
+                <h2>📸 Capture Plant Image</h2>
+                
+                <div class="camera-area">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas"></canvas>
+                    <div class="camera-placeholder" id="placeholder">📷</div>
+                </div>
+
+                <button class="btn btn-success" onclick="startCamera()">Open Camera</button>
+                <button class="btn" onclick="captureImage()" id="captureBtn" style="display:none;">Capture Photo</button>
+
+                <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                    <div style="font-size: 3em;">📁</div>
+                    <p>Or Upload Image from Gallery</p>
+                    <input type="file" id="fileInput" accept="image/*" onchange="uploadImage(event)">
+                </div>
+
+                <button class="btn back-btn" onclick="showHome()">← Back to Home</button>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Analyzing plant... Please wait</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS PAGE -->
+        <div class="results-page" id="resultsPage">
+            <div class="results-container">
+                <button class="btn back-btn" onclick="showHome()">← Scan Another Plant</button>
+
+                <!-- Plant Identity Card -->
+                <div class="plant-card">
+                    <div class="plant-image">
+                        <img id="resultImage" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect fill='%23e0e0e0' width='400' height='400'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='%23999' font-size='60'%3E🌿%3C/text%3E%3C/svg%3E" alt="Plant">
+                    </div>
+                    <div class="plant-info">
+                        <h2 class="plant-name">Tomato Plant</h2>
+                        <p class="scientific-name">Solanum lycopersicum</p>
+                        <div>
+                            <span class="info-badge confidence-badge">✓ 95% Confident</span>
+                            <span class="info-badge family-badge">Solanaceae Family</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disease Alert -->
+                <div class="disease-alert medium" id="diseaseAlert">
+                    <div class="alert-icon">⚠️</div>
+                    <div>
+                        <h3>Disease Detected: Late Blight</h3>
+                        <p>Severity: Medium | Confidence: 87%</p>
+                        <p>Immediate attention needed - Check Treatment tab for solutions</p>
+                    </div>
+                </div>
+
+                <!-- Tabs Navigation -->
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('info')">📖 Info</button>
+                    <button class="tab" onclick="showTab('growth')">🌱 Growth</button>
+                    <button class="tab" onclick="showTab('growing')">🚜 Growing Guide</button>
+                    <button class="tab" onclick="showTab('disease')">🦠 Disease & Treatment</button>
+                    <button class="tab" onclick="showTab('pest')">🐛 Pest Control</button>
+                    <button class="tab" onclick="showTab('market')">💰 Market</button>
+                    <button class="tab" onclick="showTab('weather')">🌤️ Weather</button>
+                </div>
+
+                <!-- TAB 1: Plant Information -->
+                <div class="tab-content active" id="info-tab">
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">📋</span> About This Plant</h3>
+                        <p>Tomato is one of the most popular vegetables grown worldwide. Originally from South America, it's now cultivated globally for its nutritious fruits.</p>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">🍎</span> Nutritional Value (per 100g)</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">Calories</div>
+                                <div class="info-value">18 kcal</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Vitamin C</div>
+                                <div class="info-value">14mg (23% DV)</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Vitamin A</div>
+                                <div class="info-value">833 IU</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Potassium</div>
+                                <div class="info-value">237mg</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Fiber</div>
+                                <div class="info-value">1.2g</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Protein</div>
+                                <div class="info-value">0.9g</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">🥗</span> Uses</h3>
+                        <div class="info-item">
+                            <div class="info-label">Food Uses</div>
+                            <div class="info-value">Fresh salads, cooking, sauces, ketchup, juice, soup, pizza, pasta</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Medicinal Uses</div>
+                            <div class="info-value">Rich in lycopene (antioxidant), helps reduce heart disease risk, supports skin health, anti-cancer properties</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Industrial Uses</div>
+                            <div class="info-value">Processing industry, canned products, dried tomatoes, tomato paste production</div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">🌍</span> Origin & Varieties</h3>
+                        <p><strong>Origin:</strong> Native to South America (Peru, Ecuador)</p>
+                        <p><strong>Common Varieties:</strong> Cherry tomatoes, Beefsteak, Roma, Plum, Heirloom, Grape tomatoes</p>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Growth Timeline -->
+                <div class="tab-content" id="growth-tab">
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">📈</span> AI-Generated Growth Timeline</h3>
+                        <p>Visual prediction of how your plant will grow over time</p>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-image">🌱</div>
+                            <div class="timeline-stage">1 Month</div>
+                            <p>Height: 15-20 cm</p>
+                            <p>Seedling stage with first true leaves</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-image">🌿</div>
+                            <div class="timeline-stage">2 Months</div>
+                            <p>Height: 40-50 cm</p>
+                            <p>Strong stem, multiple branches forming</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-image">🌸</div>
+                            <div class="timeline-stage">3 Months</div>
+                            <p>Height: 60-80 cm</p>
+                            <p>Flowering begins, first fruits appear</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-image">🍅</div>
+                            <div class="timeline-stage">4 Months</div>
+                            <p>Height: 100-120 cm</p>
+                            <p>Fruits developing, turning color</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-image">🎉</div>
+                            <div class="timeline-stage">5-6 Months</div>
+                            <p>Height: 120-180 cm</p>
+                            <p>Harvest time! Mature fruits ready</p>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">📅</span> Growth Milestones</h3>
+                        <div class="info-item">
+                            <div class="info-label">Germination</div>
+                            <div class="info-value">5-10 days after sowing</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Transplanting</div>
+                            <div class="info-value">4-6 weeks after germination</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">First Flowers</div>
+                            <div class="info-value">6-8 weeks after transplanting</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">First Harvest</div>
+                            <div class="info-value">70-85 days after transplanting</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Total Growing Season</div>
+                            <div class="info-value">4-6 months (varies by variety)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Growing Guide -->
+                <div class="tab-content" id="growing-tab">
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">🌡️</span> Climate Requirements</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">Temperature</div>
+                                <div class="info-value">20-30°C (68-86°F)</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Rainfall</div>
+                                <div class="info-value">600-1300mm annually</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Humidity</div>
+                                <div class="info-value">50-70%</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Frost Tolerance</div>
+                                <div class="info-value">❌ Not frost tolerant</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">🏜️</span> Soil Requirements</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">Soil Type</div>
+                                <div class="info-value">Well-drained loamy soil</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">pH Level</div>
+                                <div class="info-value">6.0-7.0 (slightly acidic to neutral)</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Organic Matter</div>
+                                <div class="info-value">Rich in compost/manure</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">💧</span> Water Requirements</h3>
+                        <div class="info-item">
+                            <div class="info-label">Frequency</div>
+                            <div class="info-value">Regular watering - 1-2 inches per week</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Method</div>
+                            <div class="info-value">Drip irrigation or at soil level (avoid wetting leaves)</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Critical Stages</div>
+                            <div class="info-value">Flowering and fruit development need consistent moisture</div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">☀️</span> Sunlight Requirements</h3>
+                        <div class="info-item">
+                            <div class="info-label">Daily Sunlight</div>
+                            <div class="info-value">6-8 hours of full sun</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Shade Tolerance</div>
+                            <div class="info-value">Low - needs full sun for best production</div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">📍</span> Planting Guidelines</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">Best Season</div>
+                                <div class="info-value">Spring/Summer (after last frost)</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Plant Spacing</div>
+                                <div class="info-value">60-90 cm between plants</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Row Spacing</div>
+                                <div class="info-value">100-120 cm between rows</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Growing Difficulty</div>
+                                <div class="info-value">⭐⭐⭐ Medium</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">🗺️</span> Best Growing Regions in India</h3>
+                        <div class="info-item">
+                            <div class="info-value">Karnataka, Maharashtra, Andhra Pradesh, Madhya Pradesh, Gujarat, Odisha, West Bengal, Tamil Nadu</div>
+                        </div>
+                        <p><strong>Top Producing States:</strong> Karnataka (30%), Maharashtra (15%), Andhra Pradesh (12%)</p>
+                    </div>
+                </div>
+
+                <!-- TAB 4: Disease & Treatment -->
+                <div class="tab-content" id="disease-tab">
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">🦠</span> Disease Information</h3>
+                        <div class="info-item">
+                            <div class="info-label">Disease Name</div>
+                            <div class="info-value">Late Blight (Phytophthora infestans)</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Type</div>
+                            <div class="info-value">Fungal Disease</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Severity</div>
+                            <div class="info-value">🔴 High - Can destroy entire crop quickly</div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">🔍</span> Symptoms</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li>• Dark brown spots on leaves with yellow halos</li>
+                            <li>• White fuzzy growth on undersides of leaves</li>
+                            <li>• Black lesions on stems</li>
+                            <li>• Fruits develop brown, leathery spots</li>
+                            <li>• Rapid spread in wet conditions</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">⚡</span> Causes & Spread</h3>
+                        <p><strong>Primary Causes:</strong></p>
+                        <ul style="list-style: none; padding: 0;">
+                            <li>• High humidity (>90%)</li>
+                            <li>• Cool temperatures (15-25°C)</li>
+                            <li>• Water on leaves overnight</li>
+                            <li>• Poor air circulation</li>
+                            <li>• Infected plant debris from previous season</li>
+                        </ul>
+                        <p><strong>How it Spreads:</strong> Wind carries spores, rain splash, contaminated tools</p>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">🌿</span> Natural/Organic Treatment</h3>
+                        
+                        <div class="treatment-card">
+                            <div class="treatment-title">🧄 Garlic Spray Solution</div>
+                            <div class="recipe-box">
+                                <p><strong>Recipe:</strong></p>
+                                <ul>
+                                    <li>Crush 10 garlic cloves</li>
+                                    <li>Soak in 1 liter water for 24 hours</li>
+                                    <li>Strain and add few drops of dish soap</li>
+                                </ul>
+                                <p><strong>Application:</strong> Spray every 3 days, both sides of leaves, early morning</p>
+                                <p><strong>Effectiveness:</strong> <span class="stars">⭐⭐⭐</span> Moderate</p>
+                                <p><strong>Cost:</strong> ₹20-30</p>
+                            </div>
+                        </div>
+
+                        <div class="treatment-card">
+                            <div class="treatment-title">🌿 Neem Oil Solution</div>
+                            <div class="recipe-box">
+                                <p><strong>Recipe:</strong></p>
+                                <ul>
+                                    <li>2 tablespoons pure neem oil</li>
+                                    <li>1 liter water</li>
+                                    <li>Few drops liquid soap (emulsifier)</li>
+                                </ul>
+                                <p><strong>Application:</strong> Spray every 7 days, cover entire plant</p>
+                                <p><strong>Effectiveness:</strong> <span class="stars">⭐⭐⭐⭐⭐</span> Excellent</p>
+                                <p><strong>Cost:</strong> ₹50-100</p>
+                            </div>
+                        </div>
+
+                        <div class="treatment-card">
+                            <div class="treatment-title">🥛 Milk Spray Solution</div>
+                            <div class="recipe-box">
+                                <p><strong>Recipe:</strong></p>
+                                <ul>
+                                    <li>1 part milk</li>
+                                    <li>9 parts water</li>
+                                    <li>1 teaspoon baking soda</li>
+                                </ul>
+                                <p><strong>Application:</strong> Weekly spray, prevents fungal growth</p>
+                                <p><strong>Effectiveness:</strong> <span class="stars">⭐⭐⭐⭐</span> Good</p>
+                                <p><strong>Cost:</strong> ₹15-25</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">Cultural Practices</div>
+                            <div class="info-value">Remove infected leaves immediately, improve air circulation, water at soil level only, apply compost tea</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Success Rate</div>
+                            <div class="info-value">60-70% if caught early</div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">⚗️</span> Chemical Treatment</h3>
+                        
+                        <div class="treatment-card chemical">
+                            <div class="treatment-title">💊 Mancozeb 75% WP</div>
+                            <div class="recipe-box">
+                                <p><strong>Type:</strong> Contact fungicide, broad spectrum</p>
+                                <p><strong>Dosage:</strong> 2g per liter of water</p>
+                                <p><strong>Application:</strong></p>
+                                <ul>
+                                    <li>Spray every 7-10 days</li>
+                                    <li>3-4 applications maximum</li>
+                                    <li>Cover both sides of leaves</li>
+                                    <li>Stop 15 days before harvest</li>
+                                </ul>
+                                <p><strong>Effectiveness:</strong> <span class="stars">⭐⭐⭐⭐⭐</span> Excellent</p>
+                                <p><strong>Cost:</strong> ₹200-300 per 500g</p>
+                                <p><strong>⚠️ Safety Period:</strong> 15 days before harvest</p>
+                            </div>
+                        </div>
+
+                        <div class="treatment-card chemical">
+                            <div class="treatment-title">💊 Copper Oxychloride 50% WP</div>
+                            <div class="recipe-box">
+                                <p><strong>Type:</strong> Protective fungicide</p>
+                                <p><strong>Dosage:</strong> 3g per liter of water</p>
+                                <p><strong>Application:</strong> Every 10 days, best in early stages</p>
+                                <p><strong>Effectiveness:</strong> <span class="stars">⭐⭐⭐⭐</span> Very Good</p>
+                                <p><strong>Cost:</strong> ₹150-250 per kg</p>
+                                <p><strong>⚠️ Safety Period:</strong> 7 days before harvest</p>
+                            </div>
+                        </div>
+
+                        <div class="info-section">
+                            <h3 class="section-title"><span class="section-icon">⚠️</span> Safety Precautions</h3>
+                            <ul style="list-style: none; padding: 0; background: #fff3cd; padding: 15px; border-radius: 10px;">
+                                <li>⚠️ Wear protective gloves and mask</li>
+                                <li>⚠️ Don't spray on windy days</li>
+                                <li>⚠️ Wash hands thoroughly after application</li>
+                                <li>⚠️ Follow exact dosage - never exceed</li>
+                                <li>⚠️ Store chemicals safely away from children</li>
+                                <li>⚠️ Respect harvest waiting period</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">🛡️</span> Prevention Tips</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">Plant Spacing</div>
+                                <div class="info-value">Ensure good air flow between plants</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Watering</div>
+                                <div class="info-value">Water at soil level, avoid wetting leaves</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Resistant Varieties</div>
+                                <div class="info-value">Choose disease-resistant cultivars</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Crop Rotation</div>
+                                <div class="info-value">Don't plant in same spot yearly</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: Pest Management -->
+                <div class="tab-content" id="pest-tab">
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">🐛</span> Common Pests</h3>
+                        
+                        <div class="treatment-card">
+                            <div class="treatment-title">🐛 Tomato Hornworm</div>
+                            <p><strong>Identification:</strong> Large green caterpillar with white stripes</p>
+                            <p><strong>Natural Control:</strong> Hand picking, attract natural predators (parasitic wasps), neem spray</p>
+                            <p><strong>Chemical Control:</strong> Bacillus thuringiensis (Bt) spray - organic pesticide</p>
+                        </div>
+
+                        <div class="treatment-card">
+                            <div class="treatment-title">🦟 Aphids</div>
+                            <p><strong>Identification:</strong> Tiny green/black insects on leaves and stems</p>
+                            <p><strong>Natural Control:</strong> Strong water spray, soap solution, ladybugs</p>
+                            <p><strong>Chemical Control:</strong> Imidacloprid 17.8% SL - 0.3ml per liter</p>
+                        </div>
+
+                        <div class="treatment-card">
+                            <div class="treatment-title">🪰 Whiteflies</div>
+                            <p><strong>Identification:</strong> Tiny white flying insects under leaves</p>
+                            <p><strong>Natural Control:</strong> Yellow sticky traps, neem oil spray</p>
+                            <p><strong>Chemical Control:</strong> Thiamethoxam 25% WG - 0.2g per liter</p>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3 class="section-title"><span class="section-icon">🌿</span> Organic Pest Control Recipes</h3>
+                        
+                        <div class="recipe-box">
+                            <p><strong>Soap Spray:</strong></p>
+                            <ul>
+                                <li>2 tablespoons liquid soap</li>
+                                <li>1 liter water</li>
+                                <li>Spray directly on pests</li>
+                            </ul>
+                        </div>
+
+                        <div class="recipe-box">
+                            <p><strong>Chili-Garlic Spray:</strong></p>
+                            <ul>
+                                <li>5 hot chilies + 5 garlic cloves</li>
+                                <li>Blend with water, strain</li>
+                                <li>Dilute 1:10 and spray</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 6: Market Prices -->
+                <div class="tab-content" id="market-tab">
+                    <div class="price-chart">
+                        <h3 class="section-title"><span class="section-icon">💰</span> Current Market Price</h3>
+                        <div class="price-value">₹35/kg</div>
+                        <div class="price-trend">↗ +15% from last week</div>
+                        <p style="margin-top: 10px;">Last updated: Today, 10:30 AM</p<div class="info-section">
+                    <h3 class="section-title"><span class="section-icon">📊</span> 30-Day Price Trend</h3>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 15px; text-align: center;">
+                        <p style="font-size: 3em;">📈</p>
+                        <p>Highest: ₹42/kg | Lowest: ₹28/kg | Average: ₹34/kg</p>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3 class="section-title"><span class="section-icon">🎯</span> Market Intelligence</h3>
+                    <div class="info-item">
+                        <div class="info-label">Best Time to Sell</div>
+                        <div class="info-value">Current prices are favorable! Demand is high.</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Forecast (Next 7 Days)</div>
+                        <div class="info-value">Prices expected to remain stable or increase slightly</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Demand</div>
+                        <div class="info-value">🔥 High - Festival season approaching</div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3 class="section-title"><span class="section-icon">🗺️</span> Nearby Markets</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">APMC Market</div>
+                            <div class="info-value">5 km | ₹36/kg | Open 6 AM-2 PM</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Sabzi Mandi</div>
+                            <div class="info-value">8 km | ₹34/kg | Open 5 AM-12 PM</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 7: Weather -->
+            <div class="tab-content" id="weather-tab">
+                <div class="weather-widget">
+                    <div class="weather-main">
+                        <div>
+                            <div class="temp">28°C</div>
+                            <p>Partly Cloudy</p>
+                            <p>Humidity: 65% | Wind: 12 km/h</p>
+                        </div>
+                        <div class="weather-icon">⛅</div>
+                    </div>
+
+                    <h3 style="margin: 20px 0;">7-Day Forecast</h3>
+                    <div class="forecast">
+                        <div class="forecast-day">
+                            <p><strong>Mon</strong></p>
+                            <div style="font-size: 2em;">☀️</div>
+                            <p>30°/22°</p>
+                        </div>
+                        <div class="forecast-day">
+                            <p><strong>Tue</strong></p>
+                            <div style="font-size: 2em;">🌤️</div>
+                            <p>29°/21°</p>
+                        </div>
+                        <div class="forecast-day">
+                            <p><strong>Wed</strong></p>
+                            <div style="font-size: 2em;">⛅</div>
+                            <p>27°/20°</p>
+                        </div>
+                        <div class="forecast-day">
+                            <p><strong>Thu</strong></p>
+                            <div style="font-size: 2em;">🌧️</div>
+                            <p>25°/19°</p>
+                        </div>
+                        <div class="forecast-day">
+                            <p><strong>Fri</strong></p>
+                            <div style="font-size: 2em;">🌦️</div>
+                            <p>26°/20°</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3 class="section-title"><span class="section-icon">⚠️</span> Weather Alerts</h3>
+                    <div style="background: #fff3cd; padding: 15px; border-radius: 10px;">
+                        <p><strong>⚠️ Heavy Rain Expected Thursday</strong></p>
+                        <p>Take preventive action: Cover plants, apply fungicide before rain</p>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3 class="section-title"><span class="section-icon">📅</span> Farming Calendar (This Week)</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Today</div>
+                            <div class="info-value">✅ Good day for watering</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Tomorrow</div>
+                            <div class="info-value">✅ Ideal for pesticide application</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Wednesday</div>
+                            <div class="info-value">⚠️ Apply preventive spray (rain expected)</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Thursday</div>
+                            <div class="info-value">❌ Avoid field work (heavy rain)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3 class="section-title"><span class="section-icon">🌡️</span> Ideal Conditions for Tomato</h3>
+                    <div class="info-item">
+                        <div class="info-label">Current Status</div>
+                        <div class="info-value">✅ Temperature and humidity are in optimal range for growth</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
