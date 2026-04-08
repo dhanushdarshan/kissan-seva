@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>AgroSense – Smart Agriculture Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    /* =========================================
+       AgroSense  |  styles.css (fully merged)
+    ========================================= */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --g1: #1b5e20;
+      --g2: #2e7d32;
+      --g3: #388e3c;
+      --g4: #43a047;
+      --g5: #66bb6a;
+      --g7: #e8f5e9;
+      --amber: #f59e0b;
+      --red:   #ef4444;
+      --blue:  #3b82f6;
+      --text:  #1a1a1a;
+      --text2: #4a5568;
+      --text3: #718096;
+      --bg:    #f0f7f0;
+      --card:  #ffffff;
+      --bdr:   #d4e6d4;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'DM Sans', sans-serif;
+      background: #0d2b0e;
+      color: var(--text);
+    }
+
+    /* SCREEN SYSTEM */
+    .screen {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s ease, transform .3s ease;
+      transform: translateY(14px);
+      z-index: 1;
+    }
+    .screen.active {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+      z-index: 10;
+    }
+
+    /* LANDING PAGE */
+    #pg-landing {
+      background: linear-gradient(140deg, #071a08 0%, #1b5e20 45%, #2e7d32 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .lp-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .lp-leaf {
+      position: absolute;
+      opacity: .11;
+      animation: leafSway 9s ease-in-out infinite;
+    }
+    .lp-leaf:nth-child(1) { width: 95px;  top:  8%; left:  4%; animation-delay: 0s; }
+    .lp-leaf:nth-child(2) { width: 130px; top: 58%; left: 78%; animation-delay: -3.5s; }
+    .lp-leaf:nth-child(3) { width: 65px;  top: 25%; left: 67%; animation-delay: -1.8s; }
+    .lp-leaf:nth-child(4) { width: 115px; top: 74%; left: 14%; animation-delay: -5.2s; }
+    .lp-leaf:nth-child(5) { width: 78px;  top: 13%; left: 48%; animation-delay: -2.4s; }
+    .lp-leaf:nth-child(6) { width: 55px;  top: 44%; left: 30%; animation-delay: -6s; }
+
+    @keyframes leafSway {
+      0%, 100% { transform: translateY(0)    rotate(0deg); }
+      50%       { transform: translateY(-22px) rotate(13deg); }
+    }
+
+    .lp-body {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      padding: 2rem 1.5rem;
+    }
+
+    .lp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.13);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 30px;
+      padding: .45rem 1.1rem;
+      color: #a5d6a7;
+      font-size: .8rem;
+      font-weight: 500;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .lp-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.8rem;
+      color: #fff;
+      line-height: 1.12;
+      margin-bottom: 1rem;
+    }
+    .lp-h1 span { color: #66bb6a; }
+
+    .lp-sub {
+      font-size: 1.05rem;
+      color: #b2dfb6;
+      line-height: 1.75;
+      font-weight: 300;
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .lp-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3.2rem;
+    }
+
+    .btn-lp-green {
+      padding: .9rem 2.2rem;
+      border-radius: 12px;
+      background: #66bb6a;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all .25s;
+    }
+    .btn-lp-green:hover {
+      background: #81c784;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(102,187,106,.4);
+    }
+
+    .btn-lp-ghost {
+      padding: .9rem 2.2rem;
+      border-radius: 12px;
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 1.5px solid rgba(255,255,255,.3);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all .25s;
+    }
+    .btn-lp-ghost:hover { background: rgba(255,255,255,.2); }
+
+    .lp-stats {
+      display: flex;
+      gap: 3.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .lp-stat-n { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #fff; font-weight: 700; }
+    .lp-stat-l { font-size: .78rem; color: #a5d6a7; margin-top: .15rem; font-weight: 500; }
+
+    .lp-chips {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .lp-chip {
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 10px;
+      padding: .48rem 1rem;
+      color: #c8e6c9;
+      font-size: .8rem;
+    }
+
+    /* LOGIN PAGE */
+    #pg-login {
+      background: linear-gradient(140deg, #1b5e20, #2e7d32 60%, #1b5e20);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .login-box {
+      background: #fff;
+      border-radius: 24px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 430px;
+      box-shadow: 0 24px 64px rgba(0,0,0,.28);
+    }
+
+    .login-logo {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, #2e7d32, #66bb6a);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto .875rem;
+    }
+
+    .login-h { font-family: 'Playfair Display', serif; font-size: 1.65rem; color: var(--g1); text-align: center; }
+    .login-sub { font-size: .85rem; color: var(--text3); text-align: center; margin: .35rem 0 1.75rem; }
+
+    .google-btn {
+      width: 100%;
+      padding: .7rem;
+      border: 1.5px solid var(--bdr);
+      border-radius: 10px;
+      background: #fff;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: .875rem; font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+      transition: all .2s;
+    }
+    .google-btn:hover { border-color: var(--g4); background: var(--g7); }
+
+    .or-divider {
+      display: flex; align-items: center; gap: .75rem;
+      color: var(--text3); font-size: .8rem;
+      margin-bottom: 1.25rem;
+    }
+    .or-divider::before, .or-divider::after {
+      content: ""; flex: 1; height: 1px; background: var(--bdr);
+    }
+
+    .fl { display: block; font-size: .82rem; font-weight: 600; color: var(--text2); margin-bottom: .35rem; }
+    .fi {
+      width: 100%;
+      padding: .7rem 1rem;
+      border: 1.5px solid var(--bdr);
+      border-radius: 10px;
+      font-size: .9rem;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: border .2s;
+      margin-bottom: 1rem;
+    }
+    .fi:focus { border-color: var(--g4); box-shadow: 0 0 0 3px rgba(102,187,106,.15); }
+
+    .fsel-arrow {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath fill='%23666' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right .75rem center;
+    }
+
+    .btn-signin {
+      width: 100%; padding: .8rem;
+      background: var(--g2); color: #fff;
+      border: none; border-radius: 10px;
+      font-size: .95rem; font-weight: 700;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all .2s;
+    }
+    .btn-signin:hover { background: var(--g1); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(46,125,50,.35); }
+
+    .login-foot { text-align: center; margin-top: 1.25rem; font-size: .82rem; color: var(--text3); }
+    .login-foot a { color: var(--g2); font-weight: 600; cursor: pointer; text-decoration: none; }
+    .login-back { display: block; text-align: center; margin-top: .875rem; font-size: .78rem; color: var(--g3); cursor: pointer; }
+
+    /* SETUP PAGE */
+    #pg-setup {
+      background: var(--g7);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .setup-hdr {
+      background: #fff;
+      border-bottom: 1px solid var(--bdr);
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .logo-mark { display: flex; align-items: center; gap: 10px; }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--g2), var(--g5));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-txt { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--g1); }
+
+    .setup-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 2.5rem 1.5rem;
+      display: flex; align-items: flex-start; justify-content: center;
+    }
+
+    .setup-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2.2rem;
+      width: 100%; max-width: 780px;
+      box-shadow: 0 4px 24px rgba(46,125,50,.1);
+      border: 1px solid var(--bdr);
+    }
+
+    .setup-h { font-family: 'Playfair Display', serif; font-size: 1.75rem; color: var(--g1); margin-bottom: .4rem; }
+    .setup-sub { color: var(--text3); font-size: .9rem; margin-bottom: 1.75rem; }
+
+    .prog { display: flex; gap: 6px; margin-bottom: 1.75rem; }
+    .prog-s { flex: 1; height: 4px; border-radius: 2px; background: var(--bdr); }
+    .prog-s.on { background: var(--g2); }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-row { display: flex; gap: .75rem; margin-top: 1.5rem; }
+
+    .btn-back {
+      padding: .6rem 1.3rem;
+      background: #fff; color: var(--g2);
+      border: 1.5px solid var(--g2); border-radius: 10px;
+      font-size: .875rem; font-weight: 600;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: all .2s;
+    }
+    .btn-back:hover { background: var(--g7); }
+
+    .btn-continue {
+      padding: .6rem 1.6rem;
+      background: var(--g2); color: #fff;
+      border: none; border-radius: 10px;
+      font-size: .875rem; font-weight: 700;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: all .2s;
+    }
+    .btn-continue:hover { background: var(--g1); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(46,125,50,.3); }
+
+    /* DASHBOARD  – fixed sidebar + scrollable main */
+    #pg-dash {
+      background: var(--bg);
+      display: flex;
+      flex-direction: row;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: #fff;
+      border-right: 1px solid var(--bdr);
+      display: flex; flex-direction: column;
+      height: 100%;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .sb-logo { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--bdr); }
+    .sb-nav  { flex: 1; padding: .75rem 0; overflow-y: auto; }
+
+    .nav-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: .72rem 1.5rem;
+      color: var(--text2); font-size: .875rem; font-weight: 500;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: all .18s;
+      user-select: none;
+    }
+    .nav-item:hover { background: var(--g7); color: var(--g2); }
+    .nav-item.on    { background: var(--g7); color: var(--g2); border-left-color: var(--g2); }
+    .nav-ic { font-size: 1rem; width: 22px; text-align: center; }
+
+    .sb-foot { padding: 1rem 1.5rem; border-top: 1px solid var(--bdr); }
+    .farmer-chip {
+      display: flex; align-items: center; gap: 10px;
+      padding: .75rem; background: var(--g7); border-radius: 12px;
+    }
+    .f-av {
+      width: 36px; height: 36px;
+      background: var(--g2); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: .85rem; flex-shrink: 0;
+    }
+    .f-name { font-size: .8rem; font-weight: 600; color: var(--g1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .f-crop { font-size: .71rem; color: var(--text3); }
+
+    .dash-main { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--bdr);
+      padding: .85rem 1.75rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-shrink: 0; z-index: 20;
+    }
+    .tb-title { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    .tb-right { display: flex; align-items: center; gap: 10px; }
+
+    .lang-btn {
+      padding: .28rem .75rem; border-radius: 20px;
+      border: 1px solid var(--bdr); background: #fff;
+      font-size: .78rem; font-weight: 600; cursor: pointer; color: var(--text2);
+      transition: all .18s;
+    }
+    .lang-btn.on { background: var(--g2); color: #fff; border-color: var(--g2); }
+
+    .bell-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--g7);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; position: relative;
+      border: 1px solid var(--bdr); font-size: .95rem;
+    }
+    .bell-dot {
+      position: absolute; top: 5px; right: 5px;
+      width: 8px; height: 8px;
+      background: #ef4444; border-radius: 50%; border: 2px solid #fff;
+    }
+    .user-pill {
+      display: flex; align-items: center; gap: 8px;
+      padding: .25rem .85rem .25rem .35rem;
+      background: var(--g7); border-radius: 20px; border: 1px solid var(--bdr);
+    }
+    .up-av {
+      width: 28px; height: 28px; background: var(--g2); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: .72rem; font-weight: 700;
+    }
+    .up-name { font-size: .8rem; font-weight: 600; color: var(--g1); }
+
+    .dash-section {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.75rem;
+      height: 100%;
+    }
+    .dash-section.on { display: block; }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--bdr);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    }
+
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+    .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+
+    .sec-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--g1); margin-bottom: .875rem; }
+
+    .badge { display: inline-flex; align-items: center; padding: .18rem .65rem; border-radius: 20px; font-size: .72rem; font-weight: 700; }
+    .bdg-g { background: #dcfce7; color: #166534; }
+    .bdg-a { background: #fef3c7; color: #92400e; }
+    .bdg-r { background: #fee2e2; color: #991b1b; }
+    .bdg-b { background: #dbeafe; color: #1e40af; }
+
+    .tag { display: inline-block; padding: .12rem .55rem; border-radius: 7px; font-size: .7rem; background: var(--g7); color: var(--g2); font-weight: 500; margin: .1rem; }
+
+    .btn  { padding: .55rem 1.3rem; border-radius: 10px; border: none; font-size: .85rem; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .18s; }
+    .btn-p { background: var(--g2); color: #fff; }
+    .btn-p:hover { background: var(--g1); transform: translateY(-1px); }
+    .btn-o { background: #fff; color: var(--g2); border: 1.5px solid var(--g2); }
+    .btn-o:hover { background: var(--g7); }
+    .btn-sm { padding: .35rem .9rem; font-size: .78rem; }
+
+    .pup { color: #16a34a; font-weight: 700; font-size: .82rem; }
+    .pdn { color: #dc2626; font-weight: 700; font-size: .82rem; }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 55%, #388e3c 100%);
+      border-radius: 20px; padding: 1.6rem 1.75rem;
+      margin-bottom: 1.1rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap;
+      position: relative; overflow: hidden;
+    }
+    .hero-orb1 { position: absolute; right: -20px; top: -20px; width: 180px; height: 180px; border-radius: 50%; background: rgba(255,255,255,.06); }
+    .hero-orb2 { position: absolute; right: 70px; bottom: -40px; width: 110px; height: 110px; border-radius: 50%; background: rgba(255,255,255,.04); }
+    .hero-stats { display: flex; gap: .7rem; flex-wrap: wrap; }
+    .hero-stat { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); border-radius: 12px; padding: .7rem 1.1rem; text-align: center; min-width: 88px; }
+    .hs-num { font-size: 1.45rem; font-weight: 800; color: #fff; }
+    .hs-lbl { font-size: .68rem; color: #a5d6a7; margin-top: .1rem; }
+
+    .vfab { position: absolute; bottom: 1.75rem; right: 1.75rem; z-index: 30; }
+    .vfab-btn {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--g2), var(--g5));
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 24px rgba(46,125,50,.45);
+      transition: all .25s; font-size: 1.5rem;
+    }
+    .vfab-btn:hover { transform: scale(1.1); }
+    .vfab-btn.pulse { animation: vPulse 1.5s infinite; }
+
+    @keyframes vPulse {
+      0%   { box-shadow: 0 0 0 0   rgba(46,125,50,.6); }
+      70%  { box-shadow: 0 0 0 18px rgba(46,125,50,0); }
+      100% { box-shadow: 0 0 0 0   rgba(46,125,50,0); }
+    }
+
+    .vpanel {
+      position: absolute; bottom: 70px; right: 0;
+      width: 310px; background: #fff;
+      border-radius: 20px; border: 1px solid var(--bdr);
+      box-shadow: 0 20px 56px rgba(0,0,0,.14);
+      overflow: hidden; display: none;
+      flex-direction: column;
+    }
+    .vpanel.open { display: flex; animation: vUp .28s ease; }
+    @keyframes vUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+    .vp-hdr { background: linear-gradient(135deg, var(--g2), var(--g5)); padding: 1.1rem 1.25rem; }
+    .vp-title { font-weight: 700; font-size: .9rem; color: #fff; }
+    .vp-waves { display: flex; align-items: center; gap: 3px; margin-top: .6rem; height: 20px; }
+    .wv { width: 3px; border-radius: 2px; background: rgba(255,255,255,.7); animation: wvA 1s ease-in-out infinite; }
+    .wv:nth-child(1) { height: 4px; }
+    .wv:nth-child(2) { height: 10px; animation-delay: .1s; }
+    .wv:nth-child(3) { height: 18px; animation-delay: .2s; }
+    .wv:nth-child(4) { height: 20px; animation-delay: .3s; }
+    .wv:nth-child(5) { height: 14px; animation-delay: .4s; }
+    .wv:nth-child(6) { height:  9px; animation-delay: .5s; }
+    .wv:nth-child(7) { height: 16px; animation-delay: .25s; }
+    .wv:nth-child(8) { height:  6px; animation-delay: .15s; }
+    @keyframes wvA { 0%,100% { height: 4px; } 50% { height: 20px; } }
+
+    .vp-msgs { flex: 1; padding: .875rem; max-height: 190px; overflow-y: auto; display: flex; flex-direction: column; gap: .6rem; }
+    .vmsg { padding: .6rem .8rem; border-radius: 12px; font-size: .8rem; line-height: 1.5; }
+    .vmsg.ai  { background: var(--g7); color: var(--g1); border-radius: 12px 12px 12px 2px; }
+    .vmsg.usr { background: var(--g2); color: #fff; border-radius: 12px 12px 2px 12px; align-self: flex-end; }
+
+    .vp-input { padding: .75rem; border-top: 1px solid var(--bdr); display: flex; gap: 6px; }
+    .vp-inp {
+      flex: 1; padding: .45rem .8rem;
+      border: 1.5px solid var(--bdr); border-radius: 20px;
+      font-size: .8rem; outline: none; font-family: 'DM Sans', sans-serif;
+    }
+    .vp-inp:focus { border-color: var(--g4); }
+    .vp-send {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--g2); border: none; color: #fff;
+      cursor: pointer; font-size: .85rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .tog {
+      width: 42px; height: 22px; border-radius: 11px;
+      background: var(--bdr); position: relative;
+      cursor: pointer; transition: background .22s; flex-shrink: 0;
+    }
+    .tog.on { background: var(--g4); }
+    .tog::after {
+      content: ""; position: absolute; top: 2px; left: 2px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.2); transition: left .22s;
+    }
+    .tog.on::after { left: 22px; }
+
+    .s-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .8rem 0; border-bottom: 1px solid var(--bdr);
+    }
+    .s-row:last-child { border-bottom: none; }
+
+    .tl { position: relative; padding-left: 2rem; }
+    .tl::before { content: ""; position: absolute; left: .7rem; top: 0; bottom: 0; width: 2px; background: var(--bdr); }
+    .tl-item { position: relative; margin-bottom: 1.4rem; }
+    .tl-dot { position: absolute; left: -1.56rem; top: .32rem; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; }
+    .tl-dot.r { background: #ef4444; }
+    .tl-dot.a { background: #f59e0b; }
+    .tl-dot.b { background: #3b82f6; }
+    .tl-dot.g { background: #43a047; }
+    .tl-card { background: #fff; border: 1px solid var(--bdr); border-radius: 12px; padding: .875rem 1rem; }
+    .tl-date  { font-size: .72rem; color: var(--text3); margin-bottom: .2rem; }
+    .tl-title { font-weight: 700; font-size: .875rem; color: var(--text); margin-bottom: .2rem; }
+    .tl-desc  { font-size: .8rem; color: var(--text2); line-height: 1.55; }
+
+    .uzone {
+      border: 2px dashed var(--bdr); border-radius: 16px;
+      padding: 2.5rem; text-align: center; cursor: pointer;
+      transition: all .22s; background: #f8fff8;
+    }
+    .uzone:hover { border-color: var(--g4); background: var(--g7); }
+
+    .mrow { display: flex; align-items: center; justify-content: space-between; padding: .7rem 0; border-bottom: 1px solid var(--bdr); }
+    .mrow:last-child { border-bottom: none; }
+
+    @media (max-width: 768px) {
+      .sidebar { width: 58px; }
+      .logo-txt, .nav-item span, .sb-foot { display: none; }
+      .nav-item { justify-content: center; padding: .7rem; }
+      .g2, .g3, .g4, .form-grid { grid-template-columns: 1fr; }
+      .lp-h1 { font-size: 2.3rem; }
+      .hero-banner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- =====================================================
+     PAGE 1 — LANDING (same HTML structure)
+====================================================== -->
+<div id="pg-landing" class="screen active">
+  <div class="lp-bg"><svg class="lp-leaf" viewBox="0 0 100 100"><path d="M10 90 Q50 10 90 50 Q50 90 10 90Z" fill="#66bb6a"/></svg>
+    <svg class="lp-leaf" viewBox="0 0 100 100"><path d="M10 90 Q50 10 90 50 Q50 90 10 90Z" fill="#a5d6a7"/></svg>
+    <svg class="lp-leaf" viewBox="0 0 100 100"><path d="M10 90 Q50 10 90 50 Q50 90 10 90Z" fill="#81c784"/></svg>
+    <svg class="lp-leaf" viewBox="0 0 100 100"><path d="M10 90 Q50 10 90 50 Q50 90 10 90Z" fill="#66bb6a"/></svg>
+    <svg class="lp-leaf" viewBox="0 0 100 100"><path d="M10 90 Q50 10 90 50 Q50 90 10 90Z" fill="#c8e6c9"/></svg>
+    <svg class="lp-leaf" viewBox="0 0 100 100"><path d="M10 90 Q50 10 90 50 Q50 90 10 90Z" fill="#a5d6a7"/></svg>
+  </div>
+  <div class="lp-body">
+    <div class="lp-pill" data-i18n="lp_pill">🌿 Smart Agriculture Platform for Indian Farmers</div>
+    <h1 class="lp-h1"><span data-i18n="lp_h1_line1">Grow Smarter,</span><br><span data-i18n="lp_h1_span">Harvest Better</span></h1>
+    <p class="lp-sub" data-i18n="lp_sub">AI-powered crop intelligence, disease detection, and market insights — built for every farmer, in every language.</p>
+    <div class="lp-btns"><button class="btn-lp-green" onclick="goPage('pg-login')" data-i18n="lp_btn_start">Get Started Free</button><button class="btn-lp-ghost" onclick="goPage('pg-login')" data-i18n="lp_btn_demo">▶ Watch Demo</button></div>
+    <div class="lp-stats"><div><div class="lp-stat-n">2.4L+</div><div class="lp-stat-l" data-i18n="lp_stat1_l">Farmers Onboarded</div></div><div><div class="lp-stat-n">94%</div><div class="lp-stat-l" data-i18n="lp_stat2_l">Disease Detection Accuracy</div></div><div><div class="lp-stat-n">₹18Cr</div><div class="lp-stat-l" data-i18n="lp_stat3_l">Yield Revenue Saved</div></div></div>
+    <div class="lp-chips"><div class="lp-chip" data-i18n="lp_chip1">🌾 Crop Recommendation</div><div class="lp-chip" data-i18n="lp_chip2">🔬 Disease Detection</div><div class="lp-chip" data-i18n="lp_chip3">📈 Market Prices</div><div class="lp-chip" data-i18n="lp_chip4">🎤 Voice AI</div></div>
+  </div>
+</div>
+
+<!-- PAGE 2 — LOGIN -->
+<div id="pg-login" class="screen"><div class="login-box"><div class="login-logo"><svg width="28" height="28" viewBox="0 0 100 100" fill="#fff"><path d="M10 90 Q50 10 90 50 Q50 90 10 90Z"/></svg></div><div class="login-h" data-i18n="login_h">Welcome to AgroSense</div><div class="login-sub" data-i18n="login_sub">Sign in to your farm dashboard</div><button class="google-btn" data-i18n="login_google">🔵 Continue with Google</button><div class="or-divider" data-i18n="login_or">or sign in with email</div><label class="fl" data-i18n="login_lbl_em">Email or Phone</label><input class="fi" type="text" data-i18n-ph="login_lbl_em" placeholder="farmer@agrosense.in" value="raju@farm.in" /><label class="fl" data-i18n="login_lbl_pw">Password</label><input class="fi" type="password" placeholder="••••••••" value="password" /><button class="btn-signin" onclick="goPage('pg-setup')" data-i18n="login_btn">Sign In to Dashboard →</button><div class="login-foot"><span data-i18n="login_foot">Don't have an account?</span> <a onclick="goPage('pg-setup')" data-i18n="login_reg">Register Free</a></div><a class="login-back" onclick="goPage('pg-landing')" data-i18n="login_back">← Back to home</a></div></div>
+
+<!-- PAGE 3 — FARM SETUP -->
+<div id="pg-setup" class="screen"><div class="setup-hdr"><div class="logo-mark"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 100 100" fill="#fff"><path d="M10 90 Q50 10 90 50 Q50 90 10 90Z"/></svg></div><span class="logo-txt">AgroSense</span></div><span style="font-size:.82rem;color:#718096" data-i18n="setup_step">Farm Setup — Step 1 of 2</span></div><div class="setup-scroll"><div class="setup-card"><div class="prog"><div class="prog-s on"></div><div class="prog-s on"></div><div class="prog-s"></div><div class="prog-s"></div></div><div class="setup-h" data-i18n="setup_h">Tell us about your farm</div><div class="setup-sub" data-i18n="setup_sub">We'll personalise your dashboard, crop recommendations and alerts based on your profile.</div><div class="form-grid"><div><label class="fl" data-i18n="setup_lbl_name">Your Full Name</label><input class="fi" id="inp-name" type="text" value="Raju Patil" data-i18n-ph="setup_lbl_name" placeholder="e.g. Raju Patil" /></div><div><label class="fl" data-i18n="setup_lbl_crop">Primary Crop</label><select class="fi fsel-arrow" id="inp-crop"><option>Wheat</option><option>Rice</option><option selected>Tomato</option><option>Cotton</option><option>Maize</option><option>Sugarcane</option><option>Onion</option></select></div><div><label class="fl" data-i18n="setup_lbl_acre">Farm Size (Acres)</label><input class="fi" id="inp-acres" type="number" value="5" placeholder="e.g. 5" /></div><div><label class="fl" data-i18n="setup_lbl_soil">Soil Type</label><select class="fi fsel-arrow"><option selected>Black Cotton Soil</option><option>Red Laterite</option><option>Alluvial</option><option>Sandy Loam</option></select></div><div><label class="fl" data-i18n="setup_lbl_exp">Farming Experience</label><select class="fi fsel-arrow"><option>0–2 years</option><option selected>3–10 years</option><option>10–20 years</option><option>20+ years</option></select></div><div><label class="fl" data-i18n="setup_lbl_dur">Crop Duration</label><select class="fi fsel-arrow"><option>2–3 months</option><option selected>4–6 months</option><option>6–9 months</option><option>Year-round</option></select></div><div><label class="fl" data-i18n="setup_lbl_vill">Village / Taluka</label><input class="fi" value="Hadapsar, Pune" placeholder="e.g. Hadapsar, Pune" /></div><div><label class="fl" data-i18n="setup_lbl_state">State</label><select class="fi fsel-arrow"><option selected>Maharashtra</option><option>Karnataka</option><option>Punjab</option><option>Uttar Pradesh</option><option>Gujarat</option></select></div></div><div class="form-row"><button class="btn-back" onclick="goPage('pg-login')" data-i18n="setup_back">← Back</button><button class="btn-continue" onclick="enterDashboard()" data-i18n="setup_cont">Continue to Dashboard →</button></div></div></div></div>
+
+<!-- PAGE 4 — DASHBOARD -->
+<div id="pg-dash" class="screen"><nav class="sidebar"><div class="sb-logo"><div class="logo-mark"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 100 100" fill="#fff"><path d="M10 90 Q50 10 90 50 Q50 90 10 90Z"/></svg></div><span class="logo-txt">AgroSense</span></div></div><div class="sb-nav"><div class="nav-item on" onclick="showSection('home',this)"><span class="nav-ic">🏠</span><span data-i18n="nav_home">Home</span></div><div class="nav-item" onclick="showSection('crops',this)"><span class="nav-ic">🌾</span><span data-i18n="nav_crops">Crop Advice</span></div><div class="nav-item" onclick="showSection('disease',this)"><span class="nav-ic">🔬</span><span data-i18n="nav_disease">Disease Check</span></div><div class="nav-item" onclick="showSection('alerts',this)"><span class="nav-ic">🔔</span><span data-i18n="nav_alerts">Alerts</span></div><div class="nav-item" onclick="showSection('settings',this)"><span class="nav-ic">⚙️</span><span data-i18n="nav_settings">Settings</span></div></div><div class="sb-foot"><div class="farmer-chip"><div class="f-av" id="sb-av">RP</div><div style="flex:1;overflow:hidden"><div class="f-name" id="sb-name">Raju Patil</div><div class="f-crop" id="sb-crop">Tomato · 5 acres</div></div></div></div></nav><div class="dash-main"><div class="topbar"><span class="tb-title" id="tb-title" data-i18n-live="title_home">Farm Overview</span><div class="tb-right"><button class="lang-btn on" onclick="setLang(this)">EN</button><button class="lang-btn" onclick="setLang(this)">HI</button><button class="lang-btn" onclick="setLang(this)">KN</button><div class="bell-btn" onclick="showSection('alerts',null)">🔔<div class="bell-dot"></div></div><div class="user-pill"><div class="up-av" id="tb-av">RP</div><span class="up-name" id="tb-name">Raju Patil</span></div></div></div>
+
+<!-- sec-home -->
+<div id="sec-home" class="dash-section on"><div class="hero-banner"><div class="hero-orb1"></div><div class="hero-orb2"></div><div style="position:relative;z-index:1"><div style="font-size:.78rem;color:#a5d6a7;margin-bottom:.3rem;font-weight:500" data-i18n="hero_greeting">Good morning ☀️</div><div id="hero-name" style="font-family:'Playfair Display',serif;font-size:1.55rem;color:#fff;font-weight:700;margin-bottom:.25rem">Raju Patil</div><div style="font-size:.85rem;color:#c8e6c9" data-i18n="hero_crop_info">Tomato crop is on track · Day 67 of 150</div></div><div class="hero-stats" style="position:relative;z-index:1"><div class="hero-stat"><div class="hs-num">44%</div><div class="hs-lbl" data-i18n="hs_season">Season Progress</div></div><div class="hero-stat"><div class="hs-num">₹24</div><div class="hs-lbl" data-i18n="hs_price">Price /kg Today</div></div><div class="hero-stat"><div class="hs-num" style="color:#fbbf24">3</div><div class="hs-lbl" data-i18n="hs_alerts">Active Alerts</div></div><div class="hero-stat"><div class="hs-num">82</div><div class="hs-lbl" data-i18n="hs_health">Health Score</div></div></div></div><div style="display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:1rem;margin-bottom:1rem"><div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.875rem"><div><div style="font-size:.7rem;color:#718096;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.3rem" data-i18n="weather_loc">📍 Pune, Maharashtra</div><div style="font-size:2.8rem;font-weight:800;color:#1b5e20;line-height:1">28°C</div><div style="font-size:.82rem;color:#4a5568;margin-top:.25rem" data-i18n="weather_desc">Partly Cloudy · Good for spray</div></div><div style="font-size:3.2rem;line-height:1">⛅</div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.875rem"><div style="background:#e8f5e9;border-radius:10px;padding:.55rem;text-align:center"><div>💧</div><div style="font-size:.8rem;font-weight:700;color:#1b5e20">72%</div><div style="font-size:.65rem;color:#718096" data-i18n="weather_hum">Humidity</div></div><div style="background:#e8f5e9;border-radius:10px;padding:.55rem;text-align:center"><div>💨</div><div style="font-size:.8rem;font-weight:700;color:#1b5e20">14</div><div style="font-size:.65rem;color:#718096" data-i18n="weather_wind">km/h</div></div><div style="background:#e8f5e9;border-radius:10px;padding:.55rem;text-align:center"><div>🌧</div><div style="font-size:.8rem;font-weight:700;color:#1b5e20">30%</div><div style="font-size:.65rem;color:#718096" data-i18n="weather_rain">Rain</div></div></div><div style="border-top:1px solid #d4e6d4;padding-top:.75rem"><div style="font-size:.7rem;font-weight:700;color:#2e7d32;text-transform:uppercase;letter-spacing:.03em;margin-bottom:.45rem" data-i18n="weather_5day">5-Day Forecast</div><div style="display:flex;justify-content:space-between"><div style="text-align:center;font-size:.7rem;color:#718096"><div>Mon</div><div>☀️</div><div style="font-weight:700;color:#1a1a1a">30°</div></div><div style="text-align:center;font-size:.7rem;color:#718096"><div>Tue</div><div>⛅</div><div style="font-weight:700;color:#1a1a1a">28°</div></div><div style="text-align:center;font-size:.7rem;color:#718096"><div>Wed</div><div>🌧</div><div style="font-weight:700;color:#3b82f6">25°</div></div><div style="text-align:center;font-size:.7rem;color:#718096"><div>Thu</div><div>🌧</div><div style="font-weight:700;color:#3b82f6">24°</div></div><div style="text-align:center;font-size:.7rem;color:#718096"><div>Fri</div><div>☀️</div><div style="font-weight:700;color:#1a1a1a">31°</div></div></div></div></div><div class="card"><div style="font-size:.7rem;color:#718096;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.75rem" data-i18n="ch_title">Crop Health</div><div style="display:flex;align-items:center;justify-content:center;margin-bottom:.75rem"><div style="position:relative;width:90px;height:90px"><svg viewBox="0 0 100 100" width="90" height="90"><circle cx="50" cy="50" r="42" fill="none" stroke="#e8f5e9" stroke-width="10"/><circle cx="50" cy="50" r="42" fill="none" stroke="#2e7d32" stroke-width="10" stroke-dasharray="263.9" stroke-dashoffset="47.5" stroke-linecap="round" transform="rotate(-90 50 50)"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-size:1.5rem;font-weight:800;color:#1b5e20">82</div><div style="font-size:.6rem;color:#718096">/100</div></div></div></div><div style="text-align:center;margin-bottom:.75rem"><span class="badge bdg-g" data-i18n="ch_badge">Good Health</span></div><div style="display:flex;flex-direction:column;gap:.45rem"><div><div style="display:flex;justify-content:space-between;font-size:.73rem;color:#718096;margin-bottom:.18rem"><span data-i18n="ch_leaf">Leaf health</span><span style="color:#2e7d32;font-weight:700">90%</span></div><div style="height:5px;background:#e8f5e9;border-radius:3px"><div style="width:90%;height:100%;background:#43a047;border-radius:3px"></div></div></div><div><div style="display:flex;justify-content:space-between;font-size:.73rem;color:#718096;margin-bottom:.18rem"><span data-i18n="ch_root">Root strength</span><span style="color:#2e7d32;font-weight:700">78%</span></div><div style="height:5px;background:#e8f5e9;border-radius:3px"><div style="width:78%;height:100%;background:#43a047;border-radius:3px"></div></div></div><div><div style="display:flex;justify-content:space-between;font-size:.73rem;color:#718096;margin-bottom:.18rem"><span data-i18n="ch_fruit">Fruit set</span><span style="color:#f59e0b;font-weight:700">75%</span></div><div style="height:5px;background:#e8f5e9;border-radius:3px"><div style="width:75%;height:100%;background:#f59e0b;border-radius:3px"></div></div></div></div><div style="margin-top:.75rem;display:flex;gap:.3rem;flex-wrap:wrap"><span class="tag" data-i18n="ch_tag1">Day 67</span><span class="tag" data-i18n="ch_tag2">Flowering</span><span class="tag" data-i18n="ch_tag3">No Pest</span></div></div><div class="card"><div style="font-size:.7rem;color:#718096;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.75rem" data-i18n="mkt_title">Market Prices</div><div style="padding:.875rem;background:#e8f5e9;border-radius:12px;border-left:4px solid #2e7d32;margin-bottom:.875rem"><div style="font-size:.7rem;color:#718096;margin-bottom:.2rem" data-i18n="mkt_mandi">🍅 Tomato · Pune APMC</div><div style="display:flex;align-items:baseline;gap:.4rem"><span style="font-size:2rem;font-weight:800;color:#1b5e20">₹24</span><span style="font-size:.78rem;color:#718096">/kg</span><span class="pup" style="margin-left:auto">↑ 8%</span></div><div style="font-size:.72rem;color:#718096;margin-top:.2rem" data-i18n="mkt_window">Best sell window: Apr 7–12</div></div><div class="mrow"><div style="font-size:.82rem">🌶 Red Chilli</div><div style="font-size:.82rem;font-weight:700">₹110/kg <span class="pdn" style="font-size:.72rem">↓3%</span></div></div><div class="mrow"><div style="font-size:.82rem">🧅 Onion</div><div style="font-size:.82rem;font-weight:700">₹18/kg <span class="pup" style="font-size:.72rem">↑12%</span></div></div><div class="mrow"><div style="font-size:.82rem">🌾 Wheat</div><div style="font-size:.82rem;font-weight:700">₹22/kg <span style="font-size:.72rem;color:#718096">→</span></div></div><button class="btn btn-o btn-sm" style="width:100%;margin-top:.75rem" onclick="showSection('crops',null)" data-i18n="mkt_full">Full Market →</button></div></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1rem"><div class="card" style="border-left:4px solid #ef4444"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.875rem"><div style="font-size:.7rem;color:#718096;font-weight:600;text-transform:uppercase;letter-spacing:.04em" data-i18n="al_title">Urgent Alerts</div><span class="badge bdg-r" data-i18n="al_badge">3 Active</span></div><div style="display:flex;flex-direction:column;gap:.6rem"><div style="padding:.7rem;background:#fff5f5;border-radius:10px;border:1px solid #fecaca"><div style="font-size:.8rem;font-weight:700;color:#dc2626;margin-bottom:.12rem" data-i18n="al1_title">🦠 Late Blight Risk – High</div><div style="font-size:.73rem;color:#7f1d1d;line-height:1.5;margin-bottom:.45rem" data-i18n="al1_desc">High humidity + cool nights. Spray within 48 hrs.</div><button class="btn btn-p btn-sm" onclick="showSection('disease',null)" data-i18n="al1_btn">Treat Now</button></div><div style="padding:.7rem;background:#fffbeb;border-radius:10px;border:1px solid #fde68a"><div style="font-size:.8rem;font-weight:700;color:#92400e;margin-bottom:.12rem" data-i18n="al2_title">💧 Irrigation Due</div><div style="font-size:.73rem;color:#78350f" data-i18n="al2_desc">Soil moisture 38%. Due in 2 days.</div></div><div style="padding:.7rem;background:#eff6ff;border-radius:10px;border:1px solid #bfdbfe"><div style="font-size:.8rem;font-weight:700;color:#1e40af;margin-bottom:.12rem" data-i18n="al3_title">🌧 Rain Forecast Friday</div><div style="font-size:.73rem;color:#1e3a8a" data-i18n="al3_desc">15–25mm expected. Delay fertiliser.</div></div></div></div><div class="card"><div style="font-size:.7rem;color:#718096;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.875rem" data-i18n="act_title">Today's Activity</div><div style="display:flex;flex-direction:column;gap:.05rem"><div style="display:flex;gap:.875rem;padding-bottom:.65rem;border-bottom:1px solid #d4e6d4"><div style="width:38px;flex-shrink:0;text-align:center"><div style="font-size:.68rem;color:#718096">6 AM</div><div style="width:2px;height:18px;background:#66bb6a;border-radius:1px;margin:.2rem auto"></div></div><div><div style="font-size:.8rem;font-weight:700" data-i18n="act1_title">✅ Morning irrigation</div><div style="font-size:.72rem;color:#718096" data-i18n="act1_sub">North field · 45 min</div></div></div><div style="display:flex;gap:.875rem;padding:.65rem 0;border-bottom:1px solid #d4e6d4"><div style="width:38px;flex-shrink:0;text-align:center"><div style="font-size:.68rem;color:#718096">10 AM</div><div style="width:2px;height:18px;background:#f59e0b;border-radius:1px;margin:.2rem auto"></div></div><div><div style="font-size:.8rem;font-weight:700" data-i18n="act2_title">⚠ Disease scan alert</div><div style="font-size:.72rem;color:#718096" data-i18n="act2_sub">Late blight risk flagged</div></div></div><div style="display:flex;gap:.875rem;padding:.65rem 0;border-bottom:1px solid #d4e6d4"><div style="width:38px;flex-shrink:0;text-align:center"><div style="font-size:.68rem;color:#718096">2 PM</div><div style="width:2px;height:18px;background:#d4e6d4;border-radius:1px;margin:.2rem auto"></div></div><div><div style="font-size:.8rem;font-weight:600;color:#718096" data-i18n="act3_title">⏳ Spray scheduled</div><div style="font-size:.72rem;color:#718096" data-i18n="act3_sub">Mancozeb · Pending</div></div></div><div style="display:flex;gap:.875rem;padding:.65rem 0"><div style="width:38px;flex-shrink:0;text-align:center"><div style="font-size:.68rem;color:#718096">5 PM</div><div style="width:2px;height:18px;background:#d4e6d4;border-radius:1px;margin:.2rem auto"></div></div><div><div style="font-size:.8rem;font-weight:600;color:#718096" data-i18n="act4_title">⏳ Field walk</div><div style="font-size:.72rem;color:#718096" data-i18n="act4_sub">Weekly visual inspection</div></div></div></div></div><div style="display:flex;flex-direction:column;gap:.875rem"><div class="card" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#86efac;flex:1"><div style="font-size:.7rem;color:#2e7d32;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.6rem" data-i18n="ai_tip_title">🤖 AI Tip of the Day</div><p style="font-size:.82rem;color:#14532d;line-height:1.65;margin-bottom:.6rem" data-i18n="ai_tip_text">"Your tomato plants are at peak flowering. Apply potassium-rich fertiliser (0-0-50) this week to boost fruit set by up to 20%."</p><div style="font-size:.7rem;color:#2e7d32;font-style:italic" data-i18n="ai_tip_sub">Based on Day 67 data + weather forecast</div></div><div class="card"><div style="font-size:.7rem;color:#718096;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.65rem" data-i18n="qa_title">Quick Actions</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem"><button class="btn btn-o btn-sm" onclick="showSection('disease',null)" data-i18n="qa_scan">🔬 Scan</button><button class="btn btn-o btn-sm" onclick="showSection('crops',null)" data-i18n="qa_advise">🌾 Advise</button><button class="btn btn-o btn-sm" onclick="showSection('alerts',null)" data-i18n="qa_alerts">🔔 Alerts</button><button class="btn btn-p btn-sm" onclick="toggleVoice()" data-i18n="qa_ask">🎤 Ask AI</button></div></div></div></div><div class="g2"><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.875rem"><div class="sec-title" style="margin-bottom:0" data-i18n="yield_title">📈 Yield Forecast</div><span class="badge bdg-g" data-i18n="yield_badge">On Track</span></div><div style="position:relative;height:170px"><canvas id="yieldChart"></canvas></div><div style="display:flex;justify-content:space-between;margin-top:.875rem;padding-top:.75rem;border-top:1px solid #d4e6d4"><div><div style="font-size:.7rem;color:#718096" data-i18n="yield_lbl1">Expected yield</div><div style="font-weight:800;font-size:.95rem;color:#1b5e20" data-i18n="yield_val1">4,750 kg/acre</div></div><div><div style="font-size:.7rem;color:#718096" data-i18n="yield_lbl2">Harvest in</div><div style="font-weight:800;font-size:.95rem;color:#1b5e20" data-i18n="yield_val2">83 days</div></div><div><div style="font-size:.7rem;color:#718096" data-i18n="yield_lbl3">Est. revenue</div><div style="font-weight:800;font-size:.95rem;color:#2e7d32">₹1.14L</div></div></div></div><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.875rem"><div class="sec-title" style="margin-bottom:0" data-i18n="profit_title">💰 Season Economics</div><span class="badge bdg-g" data-i18n="profit_badge">Profitable</span></div><div style="position:relative;height:170px"><canvas id="profitChart"></canvas></div><div style="display:flex;justify-content:space-between;margin-top:.875rem;padding-top:.75rem;border-top:1px solid #d4e6d4"><div><div style="font-size:.7rem;color:#718096" data-i18n="profit_lbl1">Total cost</div><div style="font-weight:800;font-size:.95rem;color:#dc2626">₹40,000</div></div><div><div style="font-size:.7rem;color:#718096" data-i18n="profit_lbl2">Gross revenue</div><div style="font-weight:800;font-size:.95rem;color:#43a047">₹1,14,000</div></div><div><div style="font-size:.7rem;color:#718096" data-i18n="profit_lbl3">Net profit</div><div style="font-weight:800;font-size:.95rem;color:#1b5e20">₹74,000</div></div></div></div></div></div>
+
+<!-- sec-crops, disease, alerts, settings shortened for length but same as original; we include essential full structure -->
+<div id="sec-crops" class="dash-section"><div class="g4" style="margin-bottom:1rem"><div style="background:#e8f5e9;border:1px solid #d4e6d4;border-radius:14px;padding:1rem"><div style="font-size:.7rem;color:#718096;text-transform:uppercase;font-weight:600;margin-bottom:.3rem" data-i18n="cr_your_crop">Your Crop</div><div id="cr-crop" style="font-size:1.2rem;font-weight:800;color:#1b5e20">🍅 Tomato</div></div><div style="background:#e8f5e9;border:1px solid #d4e6d4;border-radius:14px;padding:1rem"><div style="font-size:.7rem;color:#718096;text-transform:uppercase;font-weight:600;margin-bottom:.3rem" data-i18n="cr_farm_size">Farm Size</div><div id="cr-acres" style="font-size:1.2rem;font-weight:800;color:#1b5e20">5 Acres</div></div><div style="background:#e8f5e9;border:1px solid #d4e6d4;border-radius:14px;padding:1rem"><div style="font-size:.7rem;color:#718096;text-transform:uppercase;font-weight:600;margin-bottom:.3rem" data-i18n="cr_soil">Soil Type</div><div style="font-size:1.2rem;font-weight:800;color:#1b5e20" data-i18n="cr_soil_val">Black</div></div><div style="background:#e8f5e9;border:1px solid #d4e6d4;border-radius:14px;padding:1rem"><div style="font-size:.7rem;color:#718096;text-transform:uppercase;font-weight:600;margin-bottom:.3rem" data-i18n="cr_season">Season</div><div style="font-size:1.2rem;font-weight:800;color:#1b5e20" data-i18n="cr_season_val">Rabi</div><div style="font-size:.72rem;color:#43a047" data-i18n="cr_season_sub">Oct–Mar</div></div></div><div class="g2" style="margin-bottom:1rem"><div class="card"><div class="sec-title" data-i18n="cr_weather_ch">🌡 Weather-Based Suggestions</div><div style="position:relative;height:190px"><canvas id="weatherChart"></canvas></div><p style="font-size:.78rem;color:#718096;margin-top:.75rem" data-i18n="cr_weather_p">28°C avg is ideal for tomato flowering. Irrigate every 3 days, avoid overhead watering.</p></div><div class="card"><div class="sec-title" data-i18n="cr_market_ch">📊 Market Price Trend (₹/kg)</div><div style="position:relative;height:190px"><canvas id="marketChart"></canvas></div></div></div><div class="card" style="margin-bottom:1rem"><div class="sec-title" data-i18n="cr_trending">🌟 Trending Crops in Your Region</div><div class="g3"><div style="background:#fff;border:1px solid #d4e6d4;border-radius:14px;padding:1.1rem;display:flex;align-items:flex-start;gap:.875rem"><div style="font-size:2rem;flex-shrink:0">🍅</div><div><div style="font-weight:800;font-size:.9rem;color:#1b5e20">Tomato</div><div style="font-size:.75rem;color:#43a047;font-weight:700" data-i18n="tom_match">95% match</div><div style="margin-top:.4rem"><span class="tag" data-i18n="tom_tag1">High Demand</span><span class="tag" data-i18n="tom_tag2">+34% profit</span></div></div></div><div style="background:#fff;border:1px solid #d4e6d4;border-radius:14px;padding:1.1rem;display:flex;align-items:flex-start;gap:.875rem"><div style="font-size:2rem;flex-shrink:0">🌶</div><div><div style="font-weight:800;font-size:.9rem;color:#1b5e20">Red Chilli</div><div style="font-size:.75rem;color:#43a047;font-weight:700" data-i18n="chi_match">88% match</div><div style="margin-top:.4rem"><span class="tag" data-i18n="chi_tag1">Trending</span><span class="tag" data-i18n="chi_tag2">Export ready</span></div></div></div><div style="background:#fff;border:1px solid #d4e6d4;border-radius:14px;padding:1.1rem;display:flex;align-items:flex-start;gap:.875rem"><div style="font-size:2rem;flex-shrink:0">🧅</div><div><div style="font-weight:800;font-size:.9rem;color:#1b5e20">Onion</div><div style="font-size:.75rem;color:#43a047;font-weight:700" data-i18n="oni_match">80% match</div><div style="margin-top:.4rem"><span class="tag" data-i18n="oni_tag1">Stable price</span><span class="tag" data-i18n="oni_tag2">Easy grow</span></div></div></div></div></div><div class="g2"><div class="card"><div class="sec-title" data-i18n="pl_title">💰 Profit / Loss Insight</div><div style="position:relative;height:170px"><canvas id="plChart"></canvas></div><div style="margin-top:.875rem;padding:.875rem;background:#e8f5e9;border-radius:10px"><div style="font-size:.8rem;font-weight:700;color:#1b5e20" data-i18n="pl_note">Estimated Net Profit this Season</div><div style="font-size:1.35rem;font-weight:800;color:#2e7d32;margin:.2rem 0">₹1,14,000 <span style="font-size:.82rem;color:#43a047" data-i18n="profit_lbl2">revenue</span></div><div style="font-size:.75rem;color:#718096" data-i18n="pl_sub">Market price ₹24/kg × 4,750 kg estimated yield</div></div></div><div class="card"><div class="sec-title" data-i18n="mandi_title">🏪 Live Mandi Prices</div><div class="mrow"><div><div style="font-weight:600;font-size:.875rem">Tomato</div><div style="font-size:.73rem;color:#718096">Pune APMC</div></div><div class="pup">₹24/kg ↑8%</div></div><div class="mrow"><div><div style="font-weight:600;font-size:.875rem">Tomato</div><div style="font-size:.73rem;color:#718096">Nashik APMC</div></div><div class="pup">₹22/kg ↑5%</div></div><div class="mrow"><div><div style="font-weight:600;font-size:.875rem">Red Chilli</div><div style="font-size:.73rem;color:#718096">Kolhapur</div></div><div class="pdn">₹110/kg ↓3%</div></div><div class="mrow"><div><div style="font-weight:600;font-size:.875rem">Onion</div><div style="font-size:.73rem;color:#718096">Lasalgaon</div></div><div class="pup">₹18/kg ↑12%</div></div><div class="mrow"><div><div style="font-weight:600;font-size:.875rem">Wheat</div><div style="font-size:.73rem;color:#718096">Nagpur</div></div><div style="font-weight:700;font-size:.85rem;color:#4a5568">₹22/kg →</div></div></div></div></div>
+
+<div id="sec-disease" class="dash-section"><div class="g2"><div class="card"><div class="sec-title" data-i18n="dis_upload">🔬 Upload Crop Photo</div><div class="uzone" onclick="simDisease()"><div id="u-icon" style="font-size:2.8rem;margin-bottom:.65rem">📸</div><div id="u-text" style="font-weight:700;margin-bottom:.3rem" data-i18n="dis_click" data-i18n-live="dis_click">Click to upload a leaf photo</div><div id="u-sub" style="font-size:.78rem;color:#718096;margin-bottom:1rem" data-i18n="dis_sub" data-i18n-live="dis_sub">JPG, PNG up to 10MB · or drag &amp; drop</div><button class="btn btn-p btn-sm" onclick="event.stopPropagation();simDisease()" data-i18n="dis_btn">📷 Analyse Plant</button></div><div style="margin-top:.875rem;padding:.875rem;background:#e8f5e9;border-radius:12px"><div style="font-size:.78rem;font-weight:700;color:#1b5e20;margin-bottom:.45rem" data-i18n="dis_tips_h">Tips for best results</div><div style="font-size:.76rem;color:#4a5568;display:flex;flex-direction:column;gap:.28rem"><span data-i18n="dis_tip1">🌿 Capture the affected leaf clearly</span><span data-i18n="dis_tip2">☀️ Use natural daylight</span><span data-i18n="dis_tip3">📐 Keep leaf flat, fill the frame</span><span data-i18n="dis_tip4">🚫 Avoid blurry or shadowed shots</span></div></div></div><div id="dis-result"><div class="card" style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:300px;color:#718096"><div style="font-size:3.5rem;margin-bottom:.875rem">🌱</div><div style="font-weight:700;font-size:.95rem;color:#1a1a1a" data-i18n="dis_empty_h">No image analysed yet</div><div style="font-size:.8rem;margin-top:.35rem" data-i18n="dis_empty_s">Upload a photo to detect diseases</div></div></div></div></div>
+
+<div id="sec-alerts" class="dash-section"><div class="g2" style="margin-bottom:1rem"><div style="background:#e8f5e9;border:1px solid #d4e6d4;border-radius:14px;padding:1rem"><div style="font-size:.7rem;color:#718096;text-transform:uppercase;font-weight:600;margin-bottom:.3rem" data-i18n="al_critical">Critical</div><div style="font-size:1.6rem;font-weight:800;color:#dc2626">2</div></div><div style="background:#e8f5e9;border:1px solid #d4e6d4;border-radius:14px;padding:1rem"><div style="font-size:.7rem;color:#718096;text-transform:uppercase;font-weight:600;margin-bottom:.3rem" data-i18n="al_warning">Warnings</div><div style="font-size:1.6rem;font-weight:800;color:#d97706">5</div></div></div><div class="card"><div class="sec-title" data-i18n="al_history">📋 Alert History</div><div class="tl"><div class="tl-item"><div class="tl-dot r"></div><div class="tl-card"><div class="tl-date" data-i18n="tl1_date">Today, 8:14 AM</div><div class="tl-title" data-i18n="tl1_title">⚠ Late Blight Risk Detected</div><div class="tl-desc" data-i18n="tl1_desc">High humidity 72% + cool nights = ideal for late blight. Apply Mancozeb 75 WP within 48 hrs.</div><button class="btn btn-p btn-sm" style="margin-top:.6rem" onclick="showSection('disease',null)" data-i18n="tl1_btn">View Treatment →</button></div></div><div class="tl-item"><div class="tl-dot a"></div><div class="tl-card"><div class="tl-date" data-i18n="tl2_date">Yesterday, 6:00 PM</div><div class="tl-title" data-i18n="tl2_title">💧 Irrigation Reminder</div><div class="tl-desc" data-i18n="tl2_desc">Soil moisture dropped to 38%. Irrigate within next 2 days for optimal flowering stage growth.</div></div></div><div class="tl-item"><div class="tl-dot b"></div><div class="tl-card"><div class="tl-date" data-i18n="tl3_date">Apr 3 · 10:30 AM</div><div class="tl-title" data-i18n="tl3_title">🌧 Rainfall Forecast Alert</div><div class="tl-desc" data-i18n="tl3_desc">IMD predicts 15–25mm rainfall Apr 5–6. Postpone fertiliser application by 3 days.</div></div></div><div class="tl-item"><div class="tl-dot g"></div><div class="tl-card"><div class="tl-date" data-i18n="tl4_date">Apr 1 · 9:00 AM</div><div class="tl-title" data-i18n="tl4_title">✅ Crop Inspection Complete</div><div class="tl-desc" data-i18n="tl4_desc">Weekly AI scan done. No major disease. Health score 82/100. Continue current practice.</div></div></div><div class="tl-item"><div class="tl-dot a"></div><div class="tl-card"><div class="tl-date" data-i18n="tl5_date">Mar 28 · 3:15 PM</div><div class="tl-title" data-i18n="tl5_title">📈 Market Price Spike</div><div class="tl-desc" data-i18n="tl5_desc">Tomato prices at Pune APMC jumped 18% to ₹22/kg. Current price ₹24/kg — good selling window.</div></div></div><div class="tl-item"><div class="tl-dot b"></div><div class="tl-card"><div class="tl-date" data-i18n="tl6_date">Mar 25 · 11:00 AM</div><div class="tl-title" data-i18n="tl6_title">🌾 Fertiliser Reminder</div><div class="tl-desc" data-i18n="tl6_desc">2nd dose NPK (19:19:19) due this week — Day 60–70 flowering stage. Apply 2.5 kg/acre.</div></div></div></div></div></div>
+
+<div id="sec-settings" class="dash-section"><div class="g2"><div class="card"><div style="font-weight:700;font-size:.95rem;color:#1a1a1a;margin-bottom:.875rem;padding-bottom:.5rem;border-bottom:1px solid #d4e6d4" data-i18n="st_profile">👤 Profile</div><div style="margin-bottom:.875rem"><label class="fl" data-i18n="st_lbl_name">Name</label><input class="fi" value="Raju Patil"/></div><div style="margin-bottom:.875rem"><label class="fl" data-i18n="st_lbl_phone">Phone</label><input class="fi" value="+91 98765 43210"/></div><div style="margin-bottom:.875rem"><label class="fl" data-i18n="st_lbl_dist">District</label><input class="fi" value="Pune, Maharashtra"/></div><div style="margin-bottom:1rem"><label class="fl" data-i18n="st_lbl_crop">Primary Crop</label><select class="fi fsel-arrow"><option selected>Tomato</option><option>Wheat</option><option>Rice</option><option>Cotton</option></select></div><button class="btn btn-p btn-sm" data-i18n="st_save">Save Profile</button></div><div style="display:flex;flex-direction:column;gap:1rem"><div class="card"><div style="font-weight:700;font-size:.95rem;color:#1a1a1a;margin-bottom:.875rem;padding-bottom:.5rem;border-bottom:1px solid #d4e6d4" data-i18n="st_lang">🌐 Language</div><div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn btn-p btn-sm">EN – English</button><button class="btn btn-o btn-sm">HI – हिंदी</button><button class="btn btn-o btn-sm">KN – ಕನ್ನಡ</button></div></div><div class="card"><div style="font-weight:700;font-size:.95rem;color:#1a1a1a;margin-bottom:.75rem;padding-bottom:.5rem;border-bottom:1px solid #d4e6d4" data-i18n="st_notif">🔔 Notifications</div><div class="s-row"><div><div style="font-size:.875rem;font-weight:600" data-i18n="st_n1_title">Disease Alerts</div><div style="font-size:.75rem;color:#718096" data-i18n="st_n1_sub">Notified when disease risk detected</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div><div class="s-row"><div><div style="font-size:.875rem;font-weight:600" data-i18n="st_n2_title">Market Price Alerts</div><div style="font-size:.75rem;color:#718096" data-i18n="st_n2_sub">Price changes above 10%</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div><div class="s-row"><div><div style="font-size:.875rem;font-weight:600" data-i18n="st_n3_title">Weather Warnings</div><div style="font-size:.75rem;color:#718096" data-i18n="st_n3_sub">Rain, frost, heatwave alerts</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div><div class="s-row"><div><div style="font-size:.875rem;font-weight:600" data-i18n="st_n4_title">Irrigation Reminders</div><div style="font-size:.75rem;color:#718096" data-i18n="st_n4_sub">Soil moisture-based reminders</div></div><div class="tog" onclick="this.classList.toggle('on')"></div></div><div class="s-row"><div><div style="font-size:.875rem;font-weight:600" data-i18n="st_n5_title">Voice Assistant</div><div style="font-size:.75rem;color:#718096" data-i18n="st_n5_sub">Enable floating AI assistant</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div></div></div></div></div>
+
+<div class="vfab"><div class="vpanel" id="vpanel"><div class="vp-hdr"><div class="vp-title" data-i18n="voice_title">🎤 AgroSense AI Assistant</div><div class="vp-waves"><div class="wv"></div><div class="wv"></div><div class="wv"></div><div class="wv"></div><div class="wv"></div><div class="wv"></div><div class="wv"></div><div class="wv"></div></div></div><div class="vp-msgs" id="vp-msgs"><div class="vmsg ai" id="voice-greet-msg">नमस्ते! 🌱 I'm your AgroSense AI. Ask me anything about your crops, market prices, or disease treatment!</div></div><div class="vp-input"><input class="vp-inp" id="vp-inp" data-i18n-ph="voice_ph" placeholder="Ask about your crops…" onkeydown="if(event.key==='Enter')sendVoice()" /><button class="vp-send" onclick="sendVoice()">➤</button></div></div><button class="vfab-btn" id="vfab-btn" onclick="toggleVoice()">🎤</button></div></div></div>
+
+<script>
+// ---------- i18n.js (FULL) + script.js (merged, stub removed) ----------
+const translations = {
+  en: { lp_pill:"🌿 Smart Agriculture Platform for Indian Farmers", lp_h1_line1:"Grow Smarter,", lp_h1_span:"Harvest Better", lp_sub:"AI-powered crop intelligence, disease detection, and market insights — built for every farmer, in every language.", lp_btn_start:"Get Started Free", lp_btn_demo:"▶ Watch Demo", lp_stat1_l:"Farmers Onboarded", lp_stat2_l:"Disease Detection Accuracy", lp_stat3_l:"Yield Revenue Saved", lp_chip1:"🌾 Crop Recommendation", lp_chip2:"🔬 Disease Detection", lp_chip3:"📈 Market Prices", lp_chip4:"🎤 Voice AI", login_h:"Welcome to AgroSense", login_sub:"Sign in to your farm dashboard", login_google:"🔵 Continue with Google", login_or:"or sign in with email", login_lbl_em:"Email or Phone", login_lbl_pw:"Password", login_btn:"Sign In to Dashboard →", login_foot:"Don't have an account?", login_reg:"Register Free", login_back:"← Back to home", setup_step:"Farm Setup — Step 1 of 2", setup_h:"Tell us about your farm", setup_sub:"We'll personalise your dashboard, crop recommendations and alerts based on your profile.", setup_lbl_name:"Your Full Name", setup_lbl_crop:"Primary Crop", setup_lbl_acre:"Farm Size (Acres)", setup_lbl_soil:"Soil Type", setup_lbl_exp:"Farming Experience", setup_lbl_dur:"Crop Duration", setup_lbl_vill:"Village / Taluka", setup_lbl_state:"State", setup_back:"← Back", setup_cont:"Continue to Dashboard →", nav_home:"Home", nav_crops:"Crop Advice", nav_disease:"Disease Check", nav_alerts:"Alerts", nav_settings:"Settings", title_home:"Farm Overview", title_crops:"Crop Recommendations", title_disease:"Disease Detection", title_alerts:"Alerts & Notifications", title_settings:"Settings", hero_greeting:"Good morning ☀️", hero_crop_info:"Tomato crop is on track · Day 67 of 150", hs_season:"Season Progress", hs_price:"Price /kg Today", hs_alerts:"Active Alerts", hs_health:"Health Score", weather_loc:"📍 Pune, Maharashtra", weather_desc:"Partly Cloudy · Good for spray", weather_hum:"Humidity", weather_wind:"km/h", weather_rain:"Rain", weather_5day:"5-Day Forecast", ch_title:"Crop Health", ch_leaf:"Leaf health", ch_root:"Root strength", ch_fruit:"Fruit set", ch_badge:"Good Health", ch_tag1:"Day 67", ch_tag2:"Flowering", ch_tag3:"No Pest", mkt_title:"Market Prices", mkt_mandi:"🍅 Tomato · Pune APMC", mkt_window:"Best sell window: Apr 7–12", mkt_full:"Full Market →", al_title:"Urgent Alerts", al_badge:"3 Active", al1_title:"🦠 Late Blight Risk – High", al1_desc:"High humidity + cool nights. Spray within 48 hrs.", al1_btn:"Treat Now", al2_title:"💧 Irrigation Due", al2_desc:"Soil moisture 38%. Due in 2 days.", al3_title:"🌧 Rain Forecast Friday", al3_desc:"15–25mm expected. Delay fertiliser.", act_title:"Today's Activity", act1_title:"✅ Morning irrigation", act1_sub:"North field · 45 min", act2_title:"⚠ Disease scan alert", act2_sub:"Late blight risk flagged", act3_title:"⏳ Spray scheduled", act3_sub:"Mancozeb · Pending", act4_title:"⏳ Field walk", act4_sub:"Weekly visual inspection", ai_tip_title:"🤖 AI Tip of the Day", ai_tip_text:"\"Your tomato plants are at peak flowering. Apply potassium-rich fertiliser (0-0-50) this week to boost fruit set by up to 20%.\"", ai_tip_sub:"Based on Day 67 data + weather forecast", qa_title:"Quick Actions", qa_scan:"🔬 Scan", qa_advise:"🌾 Advise", qa_alerts:"🔔 Alerts", qa_ask:"🎤 Ask AI", yield_title:"📈 Yield Forecast", yield_badge:"On Track", yield_lbl1:"Expected yield", yield_val1:"4,750 kg/acre", yield_lbl2:"Harvest in", yield_val2:"83 days", yield_lbl3:"Est. revenue", profit_title:"💰 Season Economics", profit_badge:"Profitable", profit_lbl1:"Total cost", profit_lbl2:"Gross revenue", profit_lbl3:"Net profit", cr_your_crop:"Your Crop", cr_farm_size:"Farm Size", cr_soil:"Soil Type", cr_soil_val:"Black", cr_season:"Season", cr_season_val:"Rabi", cr_season_sub:"Oct–Mar", cr_weather_ch:"🌡 Weather-Based Suggestions", cr_weather_p:"28°C avg is ideal for tomato flowering. Irrigate every 3 days, avoid overhead watering.", cr_market_ch:"📊 Market Price Trend (₹/kg)", cr_trending:"🌟 Trending Crops in Your Region", tom_match:"95% match", tom_tag1:"High Demand", tom_tag2:"+34% profit", chi_match:"88% match", chi_tag1:"Trending", chi_tag2:"Export ready", oni_match:"80% match", oni_tag1:"Stable price", oni_tag2:"Easy grow", pl_title:"💰 Profit / Loss Insight", pl_note:"Estimated Net Profit this Season", pl_sub:"Market price ₹24/kg × 4,750 kg estimated yield", mandi_title:"🏪 Live Mandi Prices", dis_upload:"🔬 Upload Crop Photo", dis_click:"Click to upload a leaf photo", dis_sub:"JPG, PNG up to 10MB · or drag & drop", dis_btn:"📷 Analyse Plant", dis_tips_h:"Tips for best results", dis_tip1:"🌿 Capture the affected leaf clearly", dis_tip2:"☀️ Use natural daylight", dis_tip3:"📐 Keep leaf flat, fill the frame", dis_tip4:"🚫 Avoid blurry or shadowed shots", dis_empty_h:"No image analysed yet", dis_empty_s:"Upload a photo to detect diseases", dis_analysing:"Analysing with AI…", dis_scanning:"Scanning 47 disease patterns…", dis_done:"Analysis complete", dis_rescan:"Click to scan another image", al_critical:"Critical", al_warning:"Warnings", al_history:"📋 Alert History", tl1_date:"Today, 8:14 AM", tl1_title:"⚠ Late Blight Risk Detected", tl1_desc:"High humidity 72% + cool nights = ideal for late blight. Apply Mancozeb 75 WP within 48 hrs.", tl1_btn:"View Treatment →", tl2_date:"Yesterday, 6:00 PM", tl2_title:"💧 Irrigation Reminder", tl2_desc:"Soil moisture dropped to 38%. Irrigate within next 2 days for optimal flowering stage growth.", tl3_date:"Apr 3 · 10:30 AM", tl3_title:"🌧 Rainfall Forecast Alert", tl3_desc:"IMD predicts 15–25mm rainfall Apr 5–6. Postpone fertiliser application by 3 days.", tl4_date:"Apr 1 · 9:00 AM", tl4_title:"✅ Crop Inspection Complete", tl4_desc:"Weekly AI scan done. No major disease. Health score 82/100. Continue current practice.", tl5_date:"Mar 28 · 3:15 PM", tl5_title:"📈 Market Price Spike", tl5_desc:"Tomato prices at Pune APMC jumped 18% to ₹22/kg. Current price ₹24/kg — good selling window.", tl6_date:"Mar 25 · 11:00 AM", tl6_title:"🌾 Fertiliser Reminder", tl6_desc:"2nd dose NPK (19:19:19) due this week — Day 60–70 flowering stage. Apply 2.5 kg/acre.", st_profile:"👤 Profile", st_lbl_name:"Name", st_lbl_phone:"Phone", st_lbl_dist:"District", st_lbl_crop:"Primary Crop", st_save:"Save Profile", st_lang:"🌐 Language", st_notif:"🔔 Notifications", st_n1_title:"Disease Alerts", st_n1_sub:"Notified when disease risk detected", st_n2_title:"Market Price Alerts", st_n2_sub:"Price changes above 10%", st_n3_title:"Weather Warnings", st_n3_sub:"Rain, frost, heatwave alerts", st_n4_title:"Irrigation Reminders", st_n4_sub:"Soil moisture-based reminders", st_n5_title:"Voice Assistant", st_n5_sub:"Enable floating AI assistant", voice_title:"🎤 AgroSense AI Assistant", voice_greet:"नमस्ते! 🌱 I'm your AgroSense AI. Ask me anything about your crops, market prices, or disease treatment!", voice_ph:"Ask about your crops…" },
+  hi: { lp_pill:"🌿 भारतीय किसानों के लिए स्मार्ट कृषि मंच", lp_h1_line1:"समझदारी से उगाएं,", lp_h1_span:"बेहतर फसल काटें", lp_sub:"AI आधारित फसल बुद्धिमत्ता, रोग पहचान, और बाज़ार जानकारी — हर किसान के लिए, हर भाषा में।", lp_btn_start:"मुफ़्त शुरू करें", lp_btn_demo:"▶ डेमो देखें", lp_stat1_l:"किसान जुड़े", lp_stat2_l:"रोग पहचान सटीकता", lp_stat3_l:"उपज राजस्व बचाया", lp_chip1:"🌾 फसल सुझाव", lp_chip2:"🔬 रोग पहचान", lp_chip3:"📈 मंडी भाव", lp_chip4:"🎤 वॉयस AI", login_h:"AgroSense में आपका स्वागत है", login_sub:"अपने खेत के डैशबोर्ड में साइन इन करें", login_google:"🔵 Google से जारी रखें", login_or:"या ईमेल से साइन इन करें", login_lbl_em:"ईमेल या फोन", login_lbl_pw:"पासवर्ड", login_btn:"डैशबोर्ड में प्रवेश करें →", login_foot:"खाता नहीं है?", login_reg:"मुफ़्त पंजीकरण करें", login_back:"← होम पर वापस", setup_step:"खेत सेटअप — चरण 1 / 2", setup_h:"अपने खेत के बारे में बताएं", setup_sub:"हम आपकी प्रोफ़ाइल के आधार पर डैशबोर्ड, फसल सुझाव और अलर्ट व्यक्तिगत करेंगे।", setup_lbl_name:"आपका पूरा नाम", setup_lbl_crop:"मुख्य फसल", setup_lbl_acre:"खेत का आकार (एकड़)", setup_lbl_soil:"मिट्टी का प्रकार", setup_lbl_exp:"खेती का अनुभव", setup_lbl_dur:"फसल की अवधि", setup_lbl_vill:"गाँव / तहसील", setup_lbl_state:"राज्य", setup_back:"← वापस", setup_cont:"डैशबोर्ड पर जाएं →", nav_home:"होम", nav_crops:"फसल सलाह", nav_disease:"रोग जांच", nav_alerts:"अलर्ट", nav_settings:"सेटिंग्स", title_home:"खेत का अवलोकन", title_crops:"फसल सुझाव", title_disease:"रोग पहचान", title_alerts:"अलर्ट और सूचनाएं", title_settings:"सेटिंग्स", hero_greeting:"सुप्रभात ☀️", hero_crop_info:"टमाटर की फसल सही चल रही है · दिन 67 / 150", hs_season:"मौसम प्रगति", hs_price:"आज का भाव /किग्रा", hs_alerts:"सक्रिय अलर्ट", hs_health:"स्वास्थ्य स्कोर", weather_loc:"📍 पुणे, महाराष्ट्र", weather_desc:"आंशिक रूप से बादल · छिड़काव के लिए अच्छा", weather_hum:"आर्द्रता", weather_wind:"किमी/घं", weather_rain:"बारिश", weather_5day:"5 दिन का पूर्वानुमान", ch_title:"फसल स्वास्थ्य", ch_leaf:"पत्ती का स्वास्थ्य", ch_root:"जड़ की मजबूती", ch_fruit:"फल लगाव", ch_badge:"अच्छा स्वास्थ्य", ch_tag1:"दिन 67", ch_tag2:"फूल आना", ch_tag3:"कोई कीट नहीं", mkt_title:"मंडी भाव", mkt_mandi:"🍅 टमाटर · पुणे APMC", mkt_window:"बेचने का सबसे अच्छा समय: 7–12 अप्रैल", mkt_full:"पूरा बाज़ार →", al_title:"जरूरी अलर्ट", al_badge:"3 सक्रिय", al1_title:"🦠 लेट ब्लाइट खतरा – अधिक", al1_desc:"अधिक आर्द्रता + ठंडी रातें। 48 घंटे में छिड़काव करें।", al1_btn:"उपचार करें", al2_title:"💧 सिंचाई आवश्यक", al2_desc:"मिट्टी की नमी 38%। 2 दिन में सिंचाई करें।", al3_title:"🌧 शुक्रवार बारिश का अनुमान", al3_desc:"15–25 मिमी बारिश संभव। खाद डालने में देरी करें।", act_title:"आज की गतिविधि", act1_title:"✅ सुबह की सिंचाई", act1_sub:"उत्तर खेत · 45 मिनट", act2_title:"⚠ रोग स्कैन अलर्ट", act2_sub:"लेट ब्लाइट खतरा चिह्नित", act3_title:"⏳ छिड़काव निर्धारित", act3_sub:"मैनकोज़ेब · लंबित", act4_title:"⏳ खेत निरीक्षण", act4_sub:"साप्ताहिक दृश्य जांच", ai_tip_title:"🤖 आज की AI सलाह", ai_tip_text:"\"आपके टमाटर के पौधे पूर्ण फूल अवस्था में हैं। इस सप्ताह पोटैशियम युक्त खाद (0-0-50) डालें, फल 20% तक बढ़ सकता है।\"", ai_tip_sub:"दिन 67 डेटा + मौसम पूर्वानुमान के आधार पर", qa_title:"त्वरित कार्रवाई", qa_scan:"🔬 स्कैन", qa_advise:"🌾 सलाह", qa_alerts:"🔔 अलर्ट", qa_ask:"🎤 AI से पूछें", yield_title:"📈 उपज पूर्वानुमान", yield_badge:"सही राह पर", yield_lbl1:"अनुमानित उपज", yield_val1:"4,750 किग्रा/एकड़", yield_lbl2:"कटाई में", yield_val2:"83 दिन", yield_lbl3:"अनुमानित आय", profit_title:"💰 मौसम की अर्थव्यवस्था", profit_badge:"लाभदायक", profit_lbl1:"कुल लागत", profit_lbl2:"सकल आय", profit_lbl3:"शुद्ध लाभ", cr_your_crop:"आपकी फसल", cr_farm_size:"खेत का आकार", cr_soil:"मिट्टी का प्रकार", cr_soil_val:"काली", cr_season:"मौसम", cr_season_val:"रबी", cr_season_sub:"अक्टू–मार्च", cr_weather_ch:"🌡 मौसम आधारित सुझाव", cr_weather_p:"28°C औसत टमाटर फूल अवस्था के लिए आदर्श है। हर 3 दिन में सिंचाई करें, ऊपर से पानी देने से बचें।", cr_market_ch:"📊 मंडी भाव रुझान (₹/किग्रा)", cr_trending:"🌟 आपके क्षेत्र में लोकप्रिय फसलें", tom_match:"95% मिलान", tom_tag1:"उच्च मांग", tom_tag2:"+34% लाभ", chi_match:"88% मिलान", chi_tag1:"ट्रेंडिंग", chi_tag2:"निर्यात योग्य", oni_match:"80% मिलान", oni_tag1:"स्थिर भाव", oni_tag2:"आसान खेती", pl_title:"💰 लाभ / हानि विश्लेषण", pl_note:"इस मौसम का अनुमानित शुद्ध लाभ", pl_sub:"मंडी भाव ₹24/किग्रा × 4,750 किग्रा अनुमानित उपज", mandi_title:"🏪 लाइव मंडी भाव", dis_upload:"🔬 फसल की फोटो अपलोड करें", dis_click:"पत्ती की फोटो अपलोड करने के लिए क्लिक करें", dis_sub:"JPG, PNG 10MB तक · या खींचकर छोड़ें", dis_btn:"📷 पौधे का विश्लेषण करें", dis_tips_h:"बेहतर परिणाम के लिए सुझाव", dis_tip1:"🌿 प्रभावित पत्ती को स्पष्ट रूप से कैप्चर करें", dis_tip2:"☀️ प्राकृतिक रोशनी का उपयोग करें", dis_tip3:"📐 पत्ती को सपाट रखें, फ्रेम भरें", dis_tip4:"🚫 धुंधली या छाया वाली तस्वीर से बचें", dis_empty_h:"अभी तक कोई छवि विश्लेषण नहीं", dis_empty_s:"रोग पहचानने के लिए फोटो अपलोड करें", dis_analysing:"AI से विश्लेषण हो रहा है…", dis_scanning:"47 रोग पैटर्न स्कैन हो रहे हैं…", dis_done:"विश्लेषण पूर्ण", dis_rescan:"दूसरी छवि स्कैन करने के लिए क्लिक करें", al_critical:"गंभीर", al_warning:"चेतावनियां", al_history:"📋 अलर्ट इतिहास", tl1_date:"आज, सुबह 8:14", tl1_title:"⚠ लेट ब्लाइट खतरा पता चला", tl1_desc:"आर्द्रता 72% + ठंडी रातें = लेट ब्लाइट के लिए आदर्श। 48 घंटे में मैनकोज़ेब 75 WP लगाएं।", tl1_btn:"उपचार देखें →", tl2_date:"कल, शाम 6:00", tl2_title:"💧 सिंचाई की याद", tl2_desc:"मिट्टी की नमी 38% हो गई। फूल अवस्था के लिए अगले 2 दिनों में सिंचाई करें।", tl3_date:"3 अप्रैल · सुबह 10:30", tl3_title:"🌧 वर्षा पूर्वानुमान अलर्ट", tl3_desc:"IMD ने 5–6 अप्रैल को 15–25 मिमी वर्षा का अनुमान जताया। खाद डालना 3 दिन के लिए टालें।", tl4_date:"1 अप्रैल · सुबह 9:00", tl4_title:"✅ फसल निरीक्षण पूर्ण", tl4_desc:"साप्ताहिक AI स्कैन हुआ। कोई बड़ा रोग नहीं। स्वास्थ्य स्कोर 82/100। वर्तमान अभ्यास जारी रखें।", tl5_date:"28 मार्च · दोपहर 3:15", tl5_title:"📈 मंडी भाव में उछाल", tl5_desc:"पुणे APMC में टमाटर का भाव 18% बढ़कर ₹22/किग्रा हुआ। वर्तमान भाव ₹24/किग्रा — बेचने का अच्छा समय।", tl6_date:"25 मार्च · सुबह 11:00", tl6_title:"🌾 खाद की याद", tl6_desc:"इस सप्ताह NPK (19:19:19) की दूसरी खुराक देनी है — दिन 60–70 फूल अवस्था। 2.5 किग्रा/एकड़ डालें।", st_profile:"👤 प्रोफ़ाइल", st_lbl_name:"नाम", st_lbl_phone:"फोन", st_lbl_dist:"जिला", st_lbl_crop:"मुख्य फसल", st_save:"प्रोफ़ाइल सहेजें", st_lang:"🌐 भाषा", st_notif:"🔔 सूचनाएं", st_n1_title:"रोग अलर्ट", st_n1_sub:"रोग खतरा पता चलने पर सूचित करें", st_n2_title:"मंडी भाव अलर्ट", st_n2_sub:"10% से अधिक मूल्य परिवर्तन", st_n3_title:"मौसम चेतावनी", st_n3_sub:"बारिश, पाला, गर्मी के अलर्ट", st_n4_title:"सिंचाई रिमाइंडर", st_n4_sub:"मिट्टी नमी पर आधारित रिमाइंडर", st_n5_title:"वॉयस सहायक", st_n5_sub:"फ्लोटिंग AI सहायक सक्षम करें", voice_title:"🎤 AgroSense AI सहायक", voice_greet:"नमस्ते! 🌱 मैं आपका AgroSense AI हूँ। फसल, मंडी भाव या रोग उपचार के बारे में कुछ भी पूछें!", voice_ph:"अपनी फसल के बारे में पूछें…" },
+  kn: { lp_pill:"🌿 ಭಾರತೀಯ ರೈತರಿಗಾಗಿ ಸ್ಮಾರ್ಟ್ ಕೃಷಿ ವೇದಿಕೆ", lp_h1_line1:"ಬುದ್ಧಿವಂತಿಕೆಯಿಂದ ಬೆಳೆಯಿರಿ,", lp_h1_span:"ಉತ್ತಮ ಸುಗ್ಗಿ ಮಾಡಿ", lp_sub:"AI ಆಧಾರಿತ ಬೆಳೆ ಬುದ್ಧಿವಂತಿಕೆ, ರೋಗ ಪತ್ತೆ ಮತ್ತು ಮಾರುಕಟ್ಟೆ ಮಾಹಿತಿ — ಪ್ರತಿ ರೈತರಿಗೆ, ಪ್ರತಿ ಭಾಷೆಯಲ್ಲಿ.", lp_btn_start:"ಉಚಿತವಾಗಿ ಪ್ರಾರಂಭಿಸಿ", lp_btn_demo:"▶ ಡೆಮೊ ನೋಡಿ", lp_stat1_l:"ರೈತರು ಸೇರಿದ್ದಾರೆ", lp_stat2_l:"ರೋಗ ಪತ್ತೆ ನಿಖರತೆ", lp_stat3_l:"ಇಳುವರಿ ಆದಾಯ ಉಳಿಸಲಾಗಿದೆ", lp_chip1:"🌾 ಬೆಳೆ ಶಿಫಾರಸು", lp_chip2:"🔬 ರೋಗ ಪತ್ತೆ", lp_chip3:"📈 ಮಾರುಕಟ್ಟೆ ಬೆಲೆ", lp_chip4:"🎤 ಧ್ವನಿ AI", login_h:"AgroSense ಗೆ ಸ್ವಾಗತ", login_sub:"ನಿಮ್ಮ ಜಮೀನು ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ", login_google:"🔵 Google ಮೂಲಕ ಮುಂದುವರಿಯಿರಿ", login_or:"ಅಥವಾ ಇಮೇಲ್ ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ", login_lbl_em:"ಇಮೇಲ್ ಅಥವಾ ಫೋನ್", login_lbl_pw:"ಪಾಸ್‌ವರ್ಡ್", login_btn:"ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಪ್ರವೇಶಿಸಿ →", login_foot:"ಖಾತೆ ಇಲ್ಲವೇ?", login_reg:"ಉಚಿತ ನೋಂದಣಿ", login_back:"← ಹೋಮ್‌ಗೆ ಹಿಂತಿರುಗಿ", setup_step:"ಜಮೀನು ಸೆಟಪ್ — ಹಂತ 1 / 2", setup_h:"ನಿಮ್ಮ ಜಮೀನಿನ ಬಗ್ಗೆ ತಿಳಿಸಿ", setup_sub:"ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಆಧರಿಸಿ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್, ಬೆಳೆ ಶಿಫಾರಸು ಮತ್ತು ಅಲರ್ಟ್‌ಗಳನ್ನು ವ್ಯಕ್ತಿಗತಗೊಳಿಸುತ್ತೇವೆ.", setup_lbl_name:"ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು", setup_lbl_crop:"ಮುಖ್ಯ ಬೆಳೆ", setup_lbl_acre:"ಜಮೀನಿನ ಗಾತ್ರ (ಎಕರೆ)", setup_lbl_soil:"ಮಣ್ಣಿನ ವಿಧ", setup_lbl_exp:"ಕೃಷಿ ಅನುಭವ", setup_lbl_dur:"ಬೆಳೆ ಅವಧಿ", setup_lbl_vill:"ಗ್ರಾಮ / ತಾಲೂಕ", setup_lbl_state:"ರಾಜ್ಯ", setup_back:"← ಹಿಂದೆ", setup_cont:"ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಮುಂದುವರಿಯಿರಿ →", nav_home:"ಮನೆ", nav_crops:"ಬೆಳೆ ಸಲಹೆ", nav_disease:"ರೋಗ ತಪಾಸಣೆ", nav_alerts:"ಅಲರ್ಟ್‌ಗಳು", nav_settings:"ಸೆಟ್ಟಿಂಗ್‌ಗಳು", title_home:"ಜಮೀನಿನ ಅವಲೋಕನ", title_crops:"ಬೆಳೆ ಶಿಫಾರಸುಗಳು", title_disease:"ರೋಗ ಪತ್ತೆ", title_alerts:"ಅಲರ್ಟ್ ಮತ್ತು ಸೂಚನೆಗಳು", title_settings:"ಸೆಟ್ಟಿಂಗ್‌ಗಳು", hero_greeting:"ಶುಭೋದಯ ☀️", hero_crop_info:"ಟೊಮೇಟೊ ಬೆಳೆ ಸರಿಯಾಗಿ ಸಾಗುತ್ತಿದೆ · ದಿನ 67 / 150", hs_season:"ಋತು ಪ್ರಗತಿ", hs_price:"ಇಂದಿನ ಬೆಲೆ /ಕೆಜಿ", hs_alerts:"ಸಕ್ರಿಯ ಅಲರ್ಟ್", hs_health:"ಆರೋಗ್ಯ ಅಂಕ", weather_loc:"📍 ಪುಣೆ, ಮಹಾರಾಷ್ಟ್ರ", weather_desc:"ಭಾಗಶಃ ಮೋಡ · ಸಿಂಪಡಣೆಗೆ ಸೂಕ್ತ", weather_hum:"ತೇವಾಂಶ", weather_wind:"ಕಿಮೀ/ಗಂ", weather_rain:"ಮಳೆ", weather_5day:"5 ದಿನದ ಮುನ್ಸೂಚನೆ", ch_title:"ಬೆಳೆ ಆರೋಗ್ಯ", ch_leaf:"ಎಲೆ ಆರೋಗ್ಯ", ch_root:"ಬೇರಿನ ಶಕ್ತಿ", ch_fruit:"ಹಣ್ಣು ಕಟ್ಟುವಿಕೆ", ch_badge:"ಉತ್ತಮ ಆರೋಗ್ಯ", ch_tag1:"ದಿನ 67", ch_tag2:"ಹೂ ಬಿಡುವಿಕೆ", ch_tag3:"ಕೀಟ ಇಲ್ಲ", mkt_title:"ಮಾರುಕಟ್ಟೆ ಬೆಲೆ", mkt_mandi:"🍅 ಟೊಮೇಟೊ · ಪುಣೆ APMC", mkt_window:"ಮಾರಾಟಕ್ಕೆ ಉತ್ತಮ ಸಮಯ: ಏ 7–12", mkt_full:"ಪೂರ್ಣ ಮಾರುಕಟ್ಟೆ →", al_title:"ತುರ್ತು ಅಲರ್ಟ್‌ಗಳು", al_badge:"3 ಸಕ್ರಿಯ", al1_title:"🦠 ತಡ ರೋಗ ಅಪಾಯ – ಹೆಚ್ಚು", al1_desc:"ಹೆಚ್ಚಿನ ತೇವಾಂಶ + ತಣ್ಣನೆ ರಾತ್ರಿ. 48 ಗಂಟೆಯಲ್ಲಿ ಸಿಂಪಡಿಸಿ.", al1_btn:"ಚಿಕಿತ್ಸೆ ಮಾಡಿ", al2_title:"💧 ನೀರಾವರಿ ಅಗತ್ಯ", al2_desc:"ಮಣ್ಣಿನ ತೇವ 38%. 2 ದಿನದಲ್ಲಿ ನೀರು ಹಾಕಿ.", al3_title:"🌧 ಶುಕ್ರವಾರ ಮಳೆ ಮುನ್ಸೂಚನೆ", al3_desc:"15–25 ಮಿಮೀ ಮಳೆ ನಿರೀಕ್ಷೆ. ಗೊಬ್ಬರ ಹಾಕುವುದು ತಡ ಮಾಡಿ.", act_title:"ಇಂದಿನ ಚಟುವಟಿಕೆ", act1_title:"✅ ಬೆಳಿಗ್ಗೆ ನೀರಾವರಿ", act1_sub:"ಉತ್ತರ ಜಮೀನು · 45 ನಿಮಿಷ", act2_title:"⚠ ರೋಗ ಸ್ಕ್ಯಾನ್ ಅಲರ್ಟ್", act2_sub:"ತಡ ರೋಗ ಅಪಾಯ ಗುರುತಿಸಲಾಗಿದೆ", act3_title:"⏳ ಸಿಂಪಡಣೆ ನಿಗದಿ", act3_sub:"ಮ್ಯಾಂಕೋಜೆಬ್ · ಬಾಕಿ", act4_title:"⏳ ಜಮೀನು ತಪಾಸಣೆ", act4_sub:"ವಾರದ ದೃಶ್ಯ ಪರಿಶೀಲನೆ", ai_tip_title:"🤖 ಇಂದಿನ AI ಸಲಹೆ", ai_tip_text:"\"ನಿಮ್ಮ ಟೊಮೇಟೊ ಗಿಡಗಳು ಹೂ ಬಿಡುವ ಉತ್ತುಂಗದಲ್ಲಿವೆ. ಈ ವಾರ ಪೊಟ್ಯಾಶಿಯಂ ಗೊಬ್ಬರ (0-0-50) ಹಾಕಿ, ಹಣ್ಣು ಕಟ್ಟುವಿಕೆ 20% ವರೆಗೆ ಹೆಚ್ಚಾಗಬಹುದು.\"", ai_tip_sub:"ದಿನ 67 ಡೇಟಾ + ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ ಆಧರಿಸಿ", qa_title:"ತ್ವರಿತ ಕ್ರಿಯೆಗಳು", qa_scan:"🔬 ಸ್ಕ್ಯಾನ್", qa_advise:"🌾 ಸಲಹೆ", qa_alerts:"🔔 ಅಲರ್ಟ್", qa_ask:"🎤 AI ಕೇಳಿ", yield_title:"📈 ಇಳುವರಿ ಮುನ್ಸೂಚನೆ", yield_badge:"ಸರಿಯಾದ ದಾರಿಯಲ್ಲಿ", yield_lbl1:"ನಿರೀಕ್ಷಿತ ಇಳುವರಿ", yield_val1:"4,750 ಕೆಜಿ/ಎಕರೆ", yield_lbl2:"ಕೊಯ್ಲಿಗೆ", yield_val2:"83 ದಿನ", yield_lbl3:"ಅಂದಾಜು ಆದಾಯ", profit_title:"💰 ಋತು ಅರ್ಥಶಾಸ್ತ್ರ", profit_badge:"ಲಾಭದಾಯಕ", profit_lbl1:"ಒಟ್ಟು ವೆಚ್ಚ", profit_lbl2:"ಒಟ್ಟು ಆದಾಯ", profit_lbl3:"ನಿವ್ವಳ ಲಾಭ", cr_your_crop:"ನಿಮ್ಮ ಬೆಳೆ", cr_farm_size:"ಜಮೀನಿನ ಗಾತ್ರ", cr_soil:"ಮಣ್ಣಿನ ವಿಧ", cr_soil_val:"ಕಪ್ಪು", cr_season:"ಋತು", cr_season_val:"ರಬಿ", cr_season_sub:"ಅಕ್ಟೋ–ಮಾರ್ಚ್", cr_weather_ch:"🌡 ಹವಾಮಾನ ಆಧರಿತ ಸಲಹೆ", cr_weather_p:"28°C ಸರಾಸರಿ ಟೊಮೇಟೊ ಹೂ ಬಿಡಲು ಸೂಕ್ತ. ಪ್ರತಿ 3 ದಿನಕ್ಕೊಮ್ಮೆ ನೀರು ಹಾಕಿ, ಮೇಲಿನಿಂದ ನೀರು ಹಾಕಬೇಡಿ.", cr_market_ch:"📊 ಮಾರುಕಟ್ಟೆ ಬೆಲೆ ಪ್ರವೃತ್ತಿ (₹/ಕೆಜಿ)", cr_trending:"🌟 ನಿಮ್ಮ ಪ್ರದೇಶದಲ್ಲಿ ಜನಪ್ರಿಯ ಬೆಳೆಗಳು", tom_match:"95% ಹೊಂದಾಣಿಕೆ", tom_tag1:"ಹೆಚ್ಚಿನ ಬೇಡಿಕೆ", tom_tag2:"+34% ಲಾಭ", chi_match:"88% ಹೊಂದಾಣಿಕೆ", chi_tag1:"ಟ್ರೆಂಡಿಂಗ್", chi_tag2:"ರಫ್ತು ಯೋಗ್ಯ", oni_match:"80% ಹೊಂದಾಣಿಕೆ", oni_tag1:"ಸ್ಥಿರ ಬೆಲೆ", oni_tag2:"ಸುಲಭ ಬೆಳೆ", pl_title:"💰 ಲಾಭ / ನಷ್ಟ ವಿಶ್ಲೇಷಣೆ", pl_note:"ಈ ಋತುವಿನ ಅಂದಾಜು ನಿವ್ವಳ ಲಾಭ", pl_sub:"ಮಾರುಕಟ್ಟೆ ಬೆಲೆ ₹24/ಕೆಜಿ × 4,750 ಕೆಜಿ ಅಂದಾಜು ಇಳುವರಿ", mandi_title:"🏪 ನೇರ ಮಂಡಿ ಬೆಲೆ", dis_upload:"🔬 ಬೆಳೆ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ", dis_click:"ಎಲೆ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ", dis_sub:"JPG, PNG 10MB ವರೆಗೆ · ಅಥವಾ ಎಳೆದು ಬಿಡಿ", dis_btn:"📷 ಗಿಡ ವಿಶ್ಲೇಷಿಸಿ", dis_tips_h:"ಉತ್ತಮ ಫಲಿತಾಂಶಕ್ಕೆ ಸಲಹೆ", dis_tip1:"🌿 ಬಾಧಿತ ಎಲೆಯನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ತೆಗೆಯಿರಿ", dis_tip2:"☀️ ನೈಸರ್ಗಿಕ ಬೆಳಕು ಬಳಸಿ", dis_tip3:"📐 ಎಲೆ ಚಪ್ಪಟೆಯಾಗಿ ಇಡಿ, ಫ್ರೇಮ್ ತುಂಬಿ", dis_tip4:"🚫 ಮಸುಕು ಅಥವಾ ನೆರಳಿನ ಚಿತ್ರ ಬೇಡ", dis_empty_h:"ಇನ್ನೂ ಯಾವುದೇ ಚಿತ್ರ ವಿಶ್ಲೇಷಿಸಿಲ್ಲ", dis_empty_s:"ರೋಗ ಪತ್ತೆ ಮಾಡಲು ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ", dis_analysing:"AI ಜೊತೆ ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ…", dis_scanning:"47 ರೋಗ ಮಾದರಿ ಸ್ಕ್ಯಾನ್ ಆಗುತ್ತಿದೆ…", dis_done:"ವಿಶ್ಲೇಷಣೆ ಪೂರ್ಣ", dis_rescan:"ಇನ್ನೊಂದು ಚಿತ್ರ ಸ್ಕ್ಯಾನ್ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ", al_critical:"ತೀವ್ರ", al_warning:"ಎಚ್ಚರಿಕೆಗಳು", al_history:"📋 ಅಲರ್ಟ್ ಇತಿಹಾಸ", tl1_date:"ಇಂದು, ಬೆ.8:14", tl1_title:"⚠ ತಡ ರೋಗ ಅಪಾಯ ಪತ್ತೆ", tl1_desc:"ತೇವಾಂಶ 72% + ತಣ್ಣನೆ ರಾತ್ರಿ = ತಡ ರೋಗಕ್ಕೆ ಸೂಕ್ತ. 48 ಗಂಟೆಯಲ್ಲಿ ಮ್ಯಾಂಕೋಜೆಬ್ 75 WP ಸಿಂಪಡಿಸಿ.", tl1_btn:"ಚಿಕಿತ್ಸೆ ನೋಡಿ →", tl2_date:"ನಿನ್ನೆ, ಸಂ.6:00", tl2_title:"💧 ನೀರಾವರಿ ಜ್ಞಾಪಕ", tl2_desc:"ಮಣ್ಣಿನ ತೇವ 38%ಕ್ಕೆ ಇಳಿದಿದೆ. ಹೂ ಬಿಡುವ ಹಂತಕ್ಕೆ ಮುಂದಿನ 2 ದಿನದಲ್ಲಿ ನೀರು ಹಾಕಿ.", tl3_date:"ಏ 3 · ಬೆ.10:30", tl3_title:"🌧 ಮಳೆ ಮುನ್ಸೂಚನೆ ಅಲರ್ಟ್", tl3_desc:"IMD ಏ 5–6ರಂದು 15–25 ಮಿಮೀ ಮಳೆ ಅಂದಾಜಿಸಿದೆ. ಗೊಬ್ಬರ ಹಾಕುವುದನ್ನು 3 ದಿನ ಮುಂದೂಡಿ.", tl4_date:"ಏ 1 · ಬೆ.9:00", tl4_title:"✅ ಬೆಳೆ ತಪಾಸಣೆ ಪೂರ್ಣ", tl4_desc:"ವಾರದ AI ಸ್ಕ್ಯಾನ್ ಆಯಿತು. ದೊಡ್ಡ ರೋಗ ಇಲ್ಲ. ಆರೋಗ್ಯ ಅಂಕ 82/100. ಪ್ರಸ್ತುತ ವಿಧಾನ ಮುಂದುವರಿಸಿ.", tl5_date:"ಮಾ 28 · ಮ.3:15", tl5_title:"📈 ಮಾರುಕಟ್ಟೆ ಬೆಲೆ ಏರಿಕೆ", tl5_desc:"ಪುಣೆ APMC ನಲ್ಲಿ ಟೊಮೇಟೊ ಬೆಲೆ 18% ಏರಿ ₹22/ಕೆಜಿ ಆಯಿತು. ಪ್ರಸ್ತುತ ₹24/ಕೆಜಿ — ಮಾರಾಟಕ್ಕೆ ಒಳ್ಳೆಯ ಸಮಯ.", tl6_date:"ಮಾ 25 · ಬೆ.11:00", tl6_title:"🌾 ಗೊಬ್ಬರ ಜ್ಞಾಪಕ", tl6_desc:"ಈ ವಾರ NPK (19:19:19) ಎರಡನೇ ಮಾತ್ರೆ ಕೊಡಬೇಕು — ದಿನ 60–70 ಹೂ ಬಿಡುವ ಹಂತ. 2.5 ಕೆಜಿ/ಎಕರೆ ಹಾಕಿ.", st_profile:"👤 ಪ್ರೊಫೈಲ್", st_lbl_name:"ಹೆಸರು", st_lbl_phone:"ಫೋನ್", st_lbl_dist:"ಜಿಲ್ಲೆ", st_lbl_crop:"ಮುಖ್ಯ ಬೆಳೆ", st_save:"ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ", st_lang:"🌐 ಭಾಷೆ", st_notif:"🔔 ಸೂಚನೆಗಳು", st_n1_title:"ರೋಗ ಅಲರ್ಟ್", st_n1_sub:"ರೋಗ ಅಪಾಯ ಪತ್ತೆಯಾದಾಗ ತಿಳಿಸಿ", st_n2_title:"ಮಾರುಕಟ್ಟೆ ಬೆಲೆ ಅಲರ್ಟ್", st_n2_sub:"10%ಕ್ಕಿಂತ ಹೆಚ್ಚು ಬೆಲೆ ಬದಲಾವಣೆ", st_n3_title:"ಹವಾಮಾನ ಎಚ್ಚರಿಕೆ", st_n3_sub:"ಮಳೆ, ಹಿಮ, ಬಿಸಿಲಿನ ಅಲರ್ಟ್", st_n4_title:"ನೀರಾವರಿ ಜ್ಞಾಪಕ", st_n4_sub:"ಮಣ್ಣಿನ ತೇವ ಆಧರಿತ ಜ್ಞಾಪಕ", st_n5_title:"ಧ್ವನಿ ಸಹಾಯಕ", st_n5_sub:"ತೇಲುವ AI ಸಹಾಯಕ ಸಕ್ರಿಯಗೊಳಿಸಿ", voice_title:"🎤 AgroSense AI ಸಹಾಯಕ", voice_greet:"ನಮಸ್ಕಾರ! 🌱 ನಾನು ನಿಮ್ಮ AgroSense AI. ಬೆಳೆ, ಮಾರುಕಟ್ಟೆ ಬೆಲೆ ಅಥವಾ ರೋಗ ಚಿಕಿತ್ಸೆ ಬಗ್ಗೆ ಏನಾದರೂ ಕೇಳಿ!", voice_ph:"ನಿಮ್ಮ ಬೆಳೆ ಬಗ್ಗೆ ಕೇಳಿ…" }
+};
+let currentLang = localStorage.getItem('agrosense_lang') || 'en';
+function t(key) { let lang = translations[currentLang] || translations.en; return lang[key] || translations.en[key] || key; }
+function applyTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+  let tb = document.getElementById('tb-title'); if(tb && tb.getAttribute('data-i18n-live')) tb.textContent = t(tb.getAttribute('data-i18n-live'));
+  let vg = document.getElementById('voice-greet-msg'); if(vg) vg.textContent = t('voice_greet');
+  let uText = document.getElementById('u-text'), uSub = document.getElementById('u-sub');
+  if(uText && uText.getAttribute('data-i18n-live')) uText.textContent = t(uText.getAttribute('data-i18n-live'));
+  if(uSub && uSub.getAttribute('data-i18n-live')) uSub.textContent = t(uSub.getAttribute('data-i18n-live'));
+  updateSectionTitleMap();
+}
+function setLang(btn) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('on')); btn.classList.add('on');
+  let code = btn.textContent.trim().toLowerCase(); let map = {en:'en',hi:'hi',kn:'kn'}; currentLang = map[code]||'en';
+  localStorage.setItem('agrosense_lang', currentLang); applyTranslations();
+}
+function updateSectionTitleMap() { if(typeof sectionTitles !== 'undefined') { sectionTitles.home = t('title_home'); sectionTitles.crops = t('title_crops'); sectionTitles.disease = t('title_disease'); sectionTitles.alerts = t('title_alerts'); sectionTitles.settings = t('title_settings'); } }
+
+// script.js merged
+let farmer = { name: 'Raju Patil', crop: 'Tomato', acres: '5' };
+let voiceOpen = false, chartsBuilt = false, cropChartsBuilt = false, diseaseSimmed = false, aiIdx = 0;
+let aiReplies = ['Your tomato crop at Day 67 is in the flowering stage. Light irrigation every 3 days is ideal. Avoid overhead watering to prevent fungal issues.','Tomato prices at Pune APMC are ₹24/kg, up 8% this week. Best window to sell: Apr 7–12 when prices may peak at ₹26–28/kg.','Late blight risk is HIGH this week due to 72% humidity. Apply Mancozeb 75 WP @ 2g/litre immediately. Avoid spraying before forecast rain.','Farm health score is 82/100 — Good range! Continue current NPK schedule. Watch for yellow patches on lower leaves in next 5 days.','Friday forecast shows 20mm rainfall. Postpone fertiliser application by 3–4 days. Check field drainage to avoid waterlogging.'];
+function goPage(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); let target = document.getElementById(id); if(target) target.classList.add('active'); else console.error('missing',id); if(id === 'pg-dash') { updateFarmerUI(); buildHomeCharts(); } if(typeof applyTranslations === 'function') applyTranslations(); }
+function enterDashboard() { let nEl = document.getElementById('inp-name'), cEl = document.getElementById('inp-crop'), aEl = document.getElementById('inp-acres'); farmer.name = nEl?.value.trim() || 'Farmer'; farmer.crop = cEl?.value || 'Tomato'; farmer.acres = aEl?.value.trim() || '5'; goPage('pg-dash'); }
+function updateFarmerUI() { let words = farmer.name.trim().split(/\s+/); let initials = words.map(w=>w.charAt(0)).join('').toUpperCase().slice(0,2); let map = {'sb-av':initials,'tb-av':initials,'sb-name':farmer.name,'tb-name':farmer.name,'hero-name':farmer.name}; Object.keys(map).forEach(id=>{ let el=document.getElementById(id); if(el) el.textContent=map[id]; }); let sbCrop=document.getElementById('sb-crop'); if(sbCrop) sbCrop.textContent = farmer.crop+' · '+farmer.acres+' acres'; let crCrop=document.getElementById('cr-crop'); if(crCrop) crCrop.textContent='🌾 '+farmer.crop; let crAcres=document.getElementById('cr-acres'); if(crAcres) crAcres.textContent=farmer.acres+' Acres'; }
+let sectionTitles = { home:'Farm Overview', crops:'Crop Recommendations', disease:'Disease Detection', alerts:'Alerts & Notifications', settings:'Settings' };
+let sectionOrder = ['home','crops','disease','alerts','settings'];
+let sectionTitleKeys = { home:'title_home', crops:'title_crops', disease:'title_disease', alerts:'title_alerts', settings:'title_settings' };
+function showSection(name, navEl) { document.querySelectorAll('.dash-section').forEach(s=>s.classList.remove('on')); let sec=document.getElementById('sec-'+name); if(sec) sec.classList.add('on'); else console.error('no sec'); document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('on')); if(navEl) navEl.classList.add('on'); else { let idx=sectionOrder.indexOf(name); let items=document.querySelectorAll('.nav-item'); if(items[idx]) items[idx].classList.add('on'); } let tb=document.getElementById('tb-title'); if(tb){ let key=sectionTitleKeys[name]; if(key && typeof t==='function') tb.textContent=t(key); else tb.textContent=sectionTitles[name]||name; } if(name==='crops') buildCropCharts(); }
+function toggleVoice() { voiceOpen=!voiceOpen; let panel=document.getElementById('vpanel'), btn=document.getElementById('vfab-btn'); if(panel) panel.classList.toggle('open',voiceOpen); if(btn) btn.classList.toggle('pulse',voiceOpen); }
+function sendVoice() { let inp=document.getElementById('vp-inp'), msgs=document.getElementById('vp-msgs'); if(!inp||!msgs) return; let text=inp.value.trim(); if(!text) return; let um=document.createElement('div'); um.className='vmsg usr'; um.textContent=text; msgs.appendChild(um); inp.value=''; msgs.scrollTop=msgs.scrollHeight; setTimeout(()=>{ let am=document.createElement('div'); am.className='vmsg ai'; am.textContent=aiReplies[aiIdx%aiReplies.length]; aiIdx++; msgs.appendChild(am); msgs.scrollTop=msgs.scrollHeight; },750); }
+function buildHomeCharts() { if(chartsBuilt) return; chartsBuilt=true; let yCtx=document.getElementById('yieldChart'), pCtx=document.getElementById('profitChart'); if(!yCtx||!pCtx) return; new Chart(yCtx,{type:'line',data:{labels:['Oct','Nov','Dec','Jan','Feb','Mar'],datasets:[{data:[0,200,800,2400,4100,4750],borderColor:'#2e7d32',backgroundColor:'rgba(102,187,106,.12)',fill:true,tension:.4,pointRadius:4,pointBackgroundColor:'#2e7d32'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{ticks:{callback:v=>v+'kg'},grid:{color:'rgba(0,0,0,.04)'}}}}}); new Chart(pCtx,{type:'bar',data:{labels:['Seeds & Input','Labour','Gross Revenue','Net Profit'],datasets:[{data:[32000,8000,114000,74000],backgroundColor:['#fca5a5','#fcd34d','#86efac','#2e7d32'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{ticks:{callback:v=>'₹'+Math.round(v/1000)+'K'},grid:{color:'rgba(0,0,0,.04)'}}}}}); }
+function buildCropCharts() { if(cropChartsBuilt) return; cropChartsBuilt=true; let wCtx=document.getElementById('weatherChart'), mCtx=document.getElementById('marketChart'), plCtx=document.getElementById('plChart'); if(!wCtx||!mCtx||!plCtx) return; new Chart(wCtx,{type:'bar',data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],datasets:[{label:'Temp °C',data:[26,28,30,27,25,29,31],backgroundColor:'rgba(102,187,106,.75)',borderRadius:4},{label:'Humidity %',data:[68,72,70,75,80,71,65],backgroundColor:'rgba(46,125,50,.25)',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}}}}}); new Chart(mCtx,{type:'line',data:{labels:['Mar 20','Mar 25','Apr 1','Apr 3','Apr 5'],datasets:[{label:'Tomato',data:[18,20,21,22,24],borderColor:'#e53935',fill:false,tension:.4,pointRadius:4,pointBackgroundColor:'#e53935'},{label:'Chilli',data:[115,112,108,113,110],borderColor:'#f59e0b',fill:false,tension:.4,pointRadius:4,pointBackgroundColor:'#f59e0b'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}}}}}); new Chart(plCtx,{type:'doughnut',data:{labels:['Seeds & Input','Labour','Net Revenue'],datasets:[{data:[32000,8000,114000],backgroundColor:['#fca5a5','#fcd34d','#2e7d32'],borderWidth:0,hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}}}}); }
+function simDisease() { if(diseaseSimmed) return; diseaseSimmed=true; let uIcon=document.getElementById('u-icon'), uText=document.getElementById('u-text'), uSub=document.getElementById('u-sub'); if(uIcon) uIcon.textContent='⏳'; if(uText){ uText.textContent=typeof t==='function'?t('dis_analysing'):'Analysing with AI…'; uText.setAttribute('data-i18n-live','dis_analysing'); } if(uSub){ uSub.textContent=typeof t==='function'?t('dis_scanning'):'Scanning 47 disease patterns…'; uSub.setAttribute('data-i18n-live','dis_scanning'); } setTimeout(()=>{ let panel=document.getElementById('dis-result'); if(!panel) return; panel.innerHTML=`<div class="card" style="animation:fadeInUp .4s ease"><style>@keyframes fadeInUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}</style><div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:.875rem;border-bottom:1px solid #d4e6d4"><div style="width:44px;height:44px;background:#fee2e2;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0">🍂</div><div><div style="font-weight:800;font-size:1rem;color:#dc2626">Late Blight Detected</div><div style="font-size:.76rem;color:#718096">Phytophthora infestans · 91% confidence</div></div><span class="badge bdg-r" style="margin-left:auto">High Risk</span></div><div style="margin-bottom:.875rem"><div style="font-size:.74rem;font-weight:700;color:#4a5568;margin-bottom:.4rem">SYMPTOMS IDENTIFIED</div><span class="tag">Brown patches</span><span class="tag">Leaf lesions</span><span class="tag">White sporulation</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:.875rem"><div style="padding:.8rem;background:#fef3c7;border-radius:10px;border:1px solid #fbbf24"><div style="font-size:.72rem;font-weight:800;color:#92400e;margin-bottom:.35rem">🧪 CHEMICAL</div><div style="font-size:.78rem;color:#78350f;line-height:1.6">• Mancozeb 75 WP @ 2g/L<br>• Metalaxyl 8% @ 1.5g/L<br>• Every 7–10 days<br>• Stop 14d before harvest</div></div><div style="padding:.8rem;background:#dcfce7;border-radius:10px;border:1px solid #86efac"><div style="font-size:.72rem;font-weight:800;color:#166534;margin-bottom:.35rem">🌿 ORGANIC</div><div style="font-size:.78rem;color:#14532d;line-height:1.6">• Copper hydroxide @ 3g/L<br>• Neem oil 1500ppm @ 5mL/L<br>• Trichoderma viride<br>• Spray at dusk</div></div></div><div style="font-size:.74rem;font-weight:700;color:#4a5568;margin-bottom:.5rem">🛒 BUY NEARBY</div><div style="display:flex;flex-direction:column;gap:.45rem"><div style="display:flex;align-items:center;justify-content:space-between;padding:.6rem .8rem;background:#f0f7f0;border-radius:8px"><div><div style="font-size:.8rem;font-weight:600">Mancozeb 75 WP – 1 kg</div><div style="font-size:.72rem;color:#718096">Agro Centre, Hadapsar · 2.4 km</div></div><div style="text-align:right"><div style="font-size:.85rem;font-weight:800;color:#2e7d32">₹280</div><button class="btn btn-p btn-sm" style="margin-top:.2rem">Buy</button></div></div><div style="display:flex;align-items:center;justify-content:space-between;padding:.6rem .8rem;background:#f0f7f0;border-radius:8px"><div><div style="font-size:.8rem;font-weight:600">Metalaxyl 8% WP – 500 g</div><div style="font-size:.72rem;color:#718096">Kissan Agri Store · 4.1 km</div></div><div style="text-align:right"><div style="font-size:.85rem;font-weight:800;color:#2e7d32">₹195</div><button class="btn btn-p btn-sm" style="margin-top:.2rem">Buy</button></div></div></div></div>`; if(uIcon) uIcon.textContent='✅'; if(uText){ uText.textContent=typeof t==='function'?t('dis_done'):'Analysis complete'; uText.setAttribute('data-i18n-live','dis_done'); } if(uSub){ uSub.textContent=typeof t==='function'?t('dis_rescan'):'Click to scan another image'; uSub.setAttribute('data-i18n-live','dis_rescan'); } },1800); }
+document.addEventListener('DOMContentLoaded',()=>{ let saved=localStorage.getItem('agrosense_lang')||'en'; currentLang=saved; document.querySelectorAll('.lang-btn').forEach(b=>{ b.classList.remove('on'); if(b.textContent.trim().toLowerCase()===saved) b.classList.add('on'); }); applyTranslations(); updateSectionTitleMap(); });
+</script>
+</body>
+</html>
